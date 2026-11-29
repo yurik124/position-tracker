@@ -1,0 +1,82 @@
+# Проверки при каждом push и pull request в main.
+# Бэкенд — на Windows (целевая ОС), фронтенд — на Linux (быстрее).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Новый push отменяет незавершённый прогон той же ветки.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Бэкенд (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Установка uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Python и зависимости (строго по uv.lock)
+        run: uv sync --locked
+
+      - name: ruff — линтер
+        run: uv run ruff check
+
+      - name: ruff — форматирование
+        run: uv run ruff format --check
+
+      - name: mypy — типы
+        run: uv run mypy
+
+      - name: pytest — тесты
+        run: uv run pytest
+
+  frontend:
+    name: Фронтенд
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Установка pnpm
+        run: npm install -g pnpm@12
+
+      - name: Зависимости (строго по pnpm-lock.yaml)
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript — типы
+        run: pnpm typecheck
+
+      - name: ESLint — линтер
+        run: pnpm lint
+
+      - name: Prettier — форматирование
+        run: pnpm format:check
+
+      - name: Vitest — тесты
+        run: pnpm test
+
+      - name: Сборка
+        run: pnpm build
