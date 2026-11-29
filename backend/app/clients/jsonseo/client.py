@@ -11,7 +11,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from app.clients.jsonseo.http import JsonSeoRequester, ParamValue
 from app.clients.jsonseo.schemas import (
     BalanceResponse,
-    Device,
     FrequencyResponse,
     GoogleRegionsResponse,
     GraphResponse,
@@ -23,6 +22,7 @@ from app.clients.jsonseo.schemas import (
     WordstatResponse,
     YandexRegionsResponse,
 )
+from app.clients.search_engine import Device
 from app.core.constants import (
     JSONSEO_AI_TIMEOUT_SECONDS,
     JSONSEO_MAX_PAGES,

@@ -15,13 +15,12 @@ from app.clients.jsonseo.client import (
 )
 from app.clients.jsonseo.http import ParamValue, encode_params
 from app.clients.jsonseo.schemas import (
-    CardType,
-    Device,
     GraphType,
     SerpItem,
     WordstatDevice,
     WordstatKind,
 )
+from app.clients.search_engine import CardType, Device
 from app.core.constants import JSONSEO_AI_TIMEOUT_SECONDS, JSONSEO_TIMEOUT_SECONDS
 from app.core.exceptions import JsonSeoResponseError
 

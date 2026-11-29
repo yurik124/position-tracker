@@ -10,6 +10,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
+from app.clients.search_engine import CardType
+
 
 class ApiModel(BaseModel):
     """Базовая модель ответа: неизменяемая, неизвестные поля сохраняются."""
@@ -18,14 +20,6 @@ class ApiModel(BaseModel):
 
 
 # --- Перечисления параметров ---
-
-
-class Device(StrEnum):
-    """Устройство для выдачи (``device`` в /yandex и /google)."""
-
-    DESKTOP = "desktop"
-    MOBILE = "mobile"
-    TABLET = "tablet"  # только Яндекс
 
 
 class WordstatDevice(StrEnum):
@@ -51,15 +45,6 @@ class GraphType(StrEnum):
     MONTH = "month"
     WEEK = "week"
     DAY = "day"
-
-
-class CardType(StrEnum):
-    """Тип карточки выдачи при ``all=1``."""
-
-    ORGANIC = "organic"
-    AD = "ad"
-    AI = "ai"
-    BLOCK = "block"
 
 
 # --- Баланс ---
