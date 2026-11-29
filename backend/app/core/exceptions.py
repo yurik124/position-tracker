@@ -33,6 +33,18 @@ class NotFoundError(AppError):
     status_code = 404
 
 
+class ConflictError(AppError):
+    """Объект с такими данными уже есть (например, проект с тем же названием)."""
+
+    status_code = 409
+
+
+class InvalidInputError(AppError):
+    """Неверные данные от пользователя, которые не проверить схемой (например, домен)."""
+
+    status_code = 422
+
+
 class SecretNotSetError(AppError):
     """Секрет (например, ключ jsonseo) не задан."""
 

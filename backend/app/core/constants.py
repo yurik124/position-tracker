@@ -91,6 +91,13 @@ JSONSEO_YANDEX_SUGGEST_MAX: Final = 50
 JSONSEO_GOOGLE_SUGGEST_MAX: Final = 15
 JSONSEO_REGIONS_MAX: Final = 30
 
+# Профили проверки: значения формы конструктора, пока пользователь не задал свои
+# (хранятся в app_settings, меняются в интерфейсе).
+PROFILE_DEFAULTS_SETTING_KEY: Final = "profile_defaults"
+DEFAULT_PROFILE_DEPTH_PAGES: Final = 10
+# Сколько зеркал можно указать у проекта.
+PROJECT_MAX_MIRRORS: Final = 50
+
 # Хранилище секретов (keyring — Диспетчер учётных данных Windows).
 KEYRING_SERVICE_NAME: Final = "position-tracker"
 SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"

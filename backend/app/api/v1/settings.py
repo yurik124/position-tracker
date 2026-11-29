@@ -1,10 +1,12 @@
-"""Маршруты настроек: ключ API jsonseo."""
+"""Маршруты настроек: ключ API jsonseo, значения конструктора профилей."""
 
 from fastapi import APIRouter
 
-from app.api.deps import JsonSeoClientFactoryDep, SecretStoreDep
+from app.api.deps import JsonSeoClientFactoryDep, SecretStoreDep, SessionDep
 from app.schemas.jsonseo import ApiKeyIn, ApiKeySaved, ApiKeyStatus
+from app.schemas.profiles import ProfileDefaults
 from app.services import account as account_service
+from app.services import profiles as profiles_service
 
 router = APIRouter(prefix="/settings", tags=["Настройки"])
 
@@ -27,3 +29,15 @@ async def put_key(
 def delete_key(store: SecretStoreDep) -> ApiKeyStatus:
     """Удаляет ключ из хранилища Windows."""
     return account_service.delete_key(store)
+
+
+@router.get("/profile-defaults", summary="Значения конструктора профилей")
+async def get_profile_defaults(session: SessionDep) -> ProfileDefaults:
+    """ПС, устройства, глубина и экономный режим, с которыми открывается конструктор."""
+    return await profiles_service.get_defaults(session)
+
+
+@router.put("/profile-defaults", summary="Сохранить значения конструктора профилей")
+async def put_profile_defaults(session: SessionDep, payload: ProfileDefaults) -> ProfileDefaults:
+    """Сохраняет значения конструктора по умолчанию."""
+    return await profiles_service.save_defaults(session, payload)
