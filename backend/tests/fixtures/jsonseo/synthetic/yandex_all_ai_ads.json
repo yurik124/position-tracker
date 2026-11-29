@@ -9,7 +9,7 @@
   "rawQuery": "купить ноутбук",
   "reqid": "1732900000000000-1",
   "results": [
-    {"type": "ad", "slot": "premium", "label": "Реклама", "url": "https://ads-shop.example/", "domain": "ads-shop.example", "title": "Ноутбуки со скидкой"},
+    {"type": "ad", "slot": 1, "label": "Реклама", "url": "https://ads-shop.example/", "domain": "ads-shop.example", "title": "Ноутбуки со скидкой"},
     {"type": "ai", "name": "Нейро"},
     {"type": "organic", "url": "https://market.example/catalog/notebooks/", "domain": "market.example", "title": "Ноутбуки — купить на Маркете", "passage": "Большой выбор ноутбуков.", "breadcrumbs": ["market.example", "Ноутбуки"]},
     {"type": "block", "name": "wizard", "subtype": "images"},
@@ -26,6 +26,6 @@
     "followUps": ["Какой ноутбук выбрать для работы?"]
   },
   "ads": [
-    {"slot": "premium", "page": 1, "domain": "ads-shop.example", "url": "https://ads-shop.example/", "displayUrl": "ads-shop.example", "title": "Ноутбуки со скидкой", "description": "Доставка за 1 день", "label": "Реклама", "format": "text", "price": null, "shop": null, "image": null, "sitelinks": [{"title": "Игровые", "url": "https://ads-shop.example/gaming"}]}
+    {"slot": 1, "page": 0, "domain": "ads-shop.example", "url": "https://ads-shop.example/", "displayUrl": "ads-shop.example", "title": "Ноутбуки со скидкой", "description": "Доставка за 1 день", "label": "Реклама", "format": "text", "price": null, "shop": null, "image": null, "sitelinks": [{"title": "Игровые", "url": "https://ads-shop.example/gaming"}]}
   ]
 }

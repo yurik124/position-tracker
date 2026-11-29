@@ -78,7 +78,7 @@ class SerpCard:
         passage: Текст сниппета.
         name: Название колдунщика / блока.
         subtype: Подтип колдунщика.
-        slot: Рекламный блок (у рекламы).
+        slot: Номер объявления (у рекламы; подробности — в ``SerpPage.ads``).
         extra: Прочие поля ответа (рейтинг, цена, дата…).
     """
 
@@ -91,7 +91,7 @@ class SerpCard:
     passage: str | None = None
     name: str | None = None
     subtype: str | None = None
-    slot: str | None = None
+    slot: int | None = None
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -115,10 +115,15 @@ class AiAnswerData:
 
 @dataclass(frozen=True, slots=True)
 class AdData:
-    """Рекламное объявление."""
+    """Рекламное объявление.
+
+    Args:
+        page: Страница выдачи, считая с нуля.
+        slot: Номер объявления.
+    """
 
     page: int | None
-    slot: str | None
+    slot: int | None
     domain: str | None
     url: str | None
     title: str | None
@@ -162,7 +167,7 @@ class SerpPage:
     @property
     def pages_with_ads(self) -> int:
         """Сколько страниц содержали рекламу (за каждую — доплата)."""
-        return len({ad.page or 1 for ad in self.ads})
+        return len({ad.page for ad in self.ads})
 
 
 class SearchEngineClient(Protocol):

@@ -125,7 +125,7 @@ def make_page(
 
 
 def test_actual_cost_pages_ai_ads() -> None:
-    page = make_page(pages_paid=3, ai=True, ads=True, with_answer=True, ad_pages=(1, 1, 2))
+    page = make_page(pages_paid=3, ai=True, ads=True, with_answer=True, ad_pages=(0, 0, 1))
     assert actual_serp_cost(page) == d("0.044")  # 0,03 + 0,01 + 2×0,002
 
 

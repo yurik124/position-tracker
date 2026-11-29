@@ -75,7 +75,7 @@ class SerpItem(ApiModel):
     type: str | None = None
     name: str | None = None
     subtype: str | None = None
-    slot: str | None = None
+    slot: int | None = None  # номер объявления (у карточек ``ad``)
     label: str | None = None
 
     @property
@@ -109,9 +109,12 @@ class AiAnswer(ApiModel):
 
 
 class AdItem(ApiModel):
-    """Рекламное объявление (``ads`` при ``ads=1``)."""
+    """Рекламное объявление (``ads`` при ``ads=1``).
 
-    slot: str | None = None
+    ``page`` — номер страницы выдачи **с нуля**, ``slot`` — номер объявления.
+    """
+
+    slot: int | None = None
     page: int | None = None
     domain: str | None = None
     url: str | None = None

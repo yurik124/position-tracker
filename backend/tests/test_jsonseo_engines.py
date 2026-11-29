@@ -55,7 +55,7 @@ def test_cards_numbered(jsonseo_fixture: Loader) -> None:
     assert len(page.organic) == 4
     assert page.cards[4].extra == {"rating": 4.8}
     assert page.cards[2].extra == {"breadcrumbs": ["market.example", "Ноутбуки"]}
-    assert page.cards[0].slot == "premium"
+    assert page.cards[0].slot == 1
 
 
 def test_ai_answer_and_ads(jsonseo_fixture: Loader) -> None:

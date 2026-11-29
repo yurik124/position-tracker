@@ -162,13 +162,16 @@ async def capture_serp(
     page = await run_step(
         recorder, report, "yandex_desktop_p2_ai_ads", lambda: yandex.search(desktop_ai)
     )
-    if not isinstance(page, SerpPage):
-        report.notes.append("ai=1 с pages=2 НЕ работает — нужен отдельный запрос 1-й страницы.")
+    error = report.errors.get("yandex_desktop_p2_ai_ads", "")
+    if isinstance(page, SerpPage):
+        answer = "пришёл" if page.ai_answer else "не пришёл"
+        report.notes.append(f"ai=1 с pages=2 принят (ИИ-ответ {answer}).")
+    elif error.startswith("422"):
+        report.notes.append("ai=1 с pages=2 отклонён (422) — нужен отдельный запрос 1-й страницы.")
         single = SearchRequest(text=QUERY, region=YANDEX_MOSCOW, device=Device.DESKTOP, ai=True)
         await run_step(recorder, report, "yandex_desktop_p1_ai", lambda: yandex.search(single))
     else:
-        answer = "пришёл" if page.ai_answer else "не пришёл"
-        report.notes.append(f"ai=1 с pages=2 работает (ИИ-ответ {answer}).")
+        report.notes.append("ai=1 с pages=2 проверить не удалось — см. ошибку запроса.")
 
     mobile = SearchRequest(text=QUERY, region=YANDEX_MOSCOW, device=Device.MOBILE)
     await run_step(recorder, report, "yandex_mobile_p1", lambda: yandex.search(mobile))
