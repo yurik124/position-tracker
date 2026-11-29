@@ -15,10 +15,7 @@ export class ApiError extends Error {
 
 function hasDetail(body: unknown): body is { detail: string } {
   return (
-    typeof body === "object" &&
-    body !== null &&
-    "detail" in body &&
-    typeof (body as { detail: unknown }).detail === "string"
+    typeof body === "object" && body !== null && "detail" in body && typeof body.detail === "string"
   );
 }
 
