@@ -63,7 +63,8 @@ def test_openapi_writes_schema(cli_settings: Settings, tmp_path: Path) -> None:
     assert not cli_settings.database_path.exists()  # БД для схемы не нужна
 
 
-def test_openapi_is_stable(cli_settings: Settings, tmp_path: Path) -> None:
+@pytest.mark.usefixtures("cli_settings")
+def test_openapi_is_stable(tmp_path: Path) -> None:
     first, second = tmp_path / "a.json", tmp_path / "b.json"
 
     cli.main(["openapi", "--output", str(first)])
