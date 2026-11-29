@@ -149,3 +149,38 @@ async def delete_many(session: AsyncSession, project_id: int, query_ids: Sequenc
         )
         deleted += len((await session.execute(statement)).all())
     return deleted
+
+
+async def pairs_for_profiles(
+    session: AsyncSession,
+    project_id: int,
+    profile_ids: Sequence[int],
+    query_ids: Sequence[int] | None = None,
+) -> list[tuple[int, int]]:
+    """Пары «запрос, профиль» проекта: какие запросы проверяются в каких профилях.
+
+    Args:
+        session: Сессия БД.
+        project_id: Проект.
+        profile_ids: Профили.
+        query_ids: Только эти запросы; ``None`` — все запросы проекта.
+
+    Returns:
+        Пары (ID запроса, ID профиля), упорядоченные по профилю и тексту запроса.
+    """
+    if not profile_ids:
+        return []
+    base = (
+        select(query_profiles.c.query_id, query_profiles.c.profile_id)
+        .join(Query, Query.id == query_profiles.c.query_id)
+        .where(Query.project_id == project_id, query_profiles.c.profile_id.in_(profile_ids))
+        .order_by(query_profiles.c.profile_id, Query.normalized_text)
+    )
+    if query_ids is None:
+        rows = await session.execute(base)
+        return [(query_id, profile_id) for query_id, profile_id in rows]
+    pairs: list[tuple[int, int]] = []
+    for part in chunks(list(dict.fromkeys(query_ids))):
+        rows = await session.execute(base.where(query_profiles.c.query_id.in_(part)))
+        pairs.extend((query_id, profile_id) for query_id, profile_id in rows)
+    return pairs

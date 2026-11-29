@@ -5,6 +5,7 @@
 """
 
 from datetime import UTC, datetime
+from decimal import Decimal
 from enum import StrEnum
 
 from sqlalchemy import DateTime, Dialect, String
@@ -12,6 +13,8 @@ from sqlalchemy.types import TypeDecorator
 
 # Длина строкового столбца для значений перечислений.
 ENUM_MAX_LENGTH = 32
+# Длина строки для денег: «12345678.123».
+MONEY_MAX_LENGTH = 32
 
 
 def utc_now() -> datetime:
@@ -76,3 +79,26 @@ class StrEnumType[E: StrEnum](TypeDecorator[E]):
     def process_result_value(self, value: str | None, dialect: Dialect) -> E | None:  # noqa: ARG002
         """Превращает строку из БД в элемент перечисления."""
         return None if value is None else self.enum_class(value)
+
+
+class MoneyType(TypeDecorator[Decimal]):
+    """Деньги (``Decimal``), хранимые строкой.
+
+    SQLite не умеет точные десятичные числа: ``NUMERIC`` превращается в float
+    и теряет копейки. Строка ``"0.034"`` хранит сумму без потерь.
+    """
+
+    impl = String
+    cache_ok = True
+
+    def __init__(self) -> None:
+        """Создаёт тип столбца."""
+        super().__init__(MONEY_MAX_LENGTH)
+
+    def process_bind_param(self, value: Decimal | None, dialect: Dialect) -> str | None:  # noqa: ARG002
+        """Записывает сумму строкой."""
+        return None if value is None else str(Decimal(value))
+
+    def process_result_value(self, value: str | None, dialect: Dialect) -> Decimal | None:  # noqa: ARG002
+        """Читает сумму как ``Decimal``."""
+        return None if value is None else Decimal(value)
