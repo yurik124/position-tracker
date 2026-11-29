@@ -81,6 +81,8 @@ convention = "google"
 [tool.ruff.lint.per-file-ignores]
 # Тесты: docstring не обязательны.
 "backend/tests/**" = ["D"]
+# Скрипты для пользователя: вывод через print — это нормально.
+"scripts/**" = ["T20"]
 # Файлы миграций — не пакет Python.
 "backend/app/db/migrations/**" = ["D"]
 
@@ -88,7 +90,7 @@ convention = "google"
 strict = true
 python_version = "3.12"
 mypy_path = "backend"
-files = ["backend/app", "backend/tests"]
+files = ["backend/app", "backend/tests", "scripts"]
 explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 warn_unreachable = true
