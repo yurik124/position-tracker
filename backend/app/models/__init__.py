@@ -5,6 +5,25 @@
 """
 
 from app.models.app_setting import AppSetting
+from app.models.check_profile import CheckProfile
+from app.models.feature_setting import FeatureScope, FeatureSetting
+from app.models.priority import Priority
+from app.models.project import Project
+from app.models.query import Query, QueryGroup, QuerySource, Tag, query_profiles, query_tags
 from app.models.region_cache import RegionCache
 
-__all__ = ["AppSetting", "RegionCache"]
+__all__ = [
+    "AppSetting",
+    "CheckProfile",
+    "FeatureScope",
+    "FeatureSetting",
+    "Priority",
+    "Project",
+    "Query",
+    "QueryGroup",
+    "QuerySource",
+    "RegionCache",
+    "Tag",
+    "query_profiles",
+    "query_tags",
+]

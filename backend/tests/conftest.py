@@ -1,12 +1,13 @@
 """Общие фикстуры тестов: временная папка данных, миграции, клиент API."""
 
 import json
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import AsyncIterator, Callable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.clients.jsonseo.client import JsonSeoClient
 from app.clients.jsonseo.http import ApiKeyProvider, ParamValue, encode_params
@@ -15,6 +16,7 @@ from app.core.constants import JSONSEO_TIMEOUT_SECONDS
 from app.core.exceptions import JsonSeoAuthError
 from app.core.secrets import MemoryBackend, SecretStore
 from app.db.migrate import upgrade_database
+from app.db.session import create_engine, create_session_factory
 from app.main import create_app
 
 
@@ -29,6 +31,17 @@ def migrated_settings(settings: Settings) -> Settings:
     """Настройки с уже применёнными миграциями."""
     upgrade_database(settings)
     return settings
+
+
+@pytest.fixture
+async def db_session(migrated_settings: Settings) -> AsyncIterator[AsyncSession]:
+    """Сессия БД с применёнными миграциями (внешние ключи включены)."""
+    engine = create_engine(migrated_settings)
+    try:
+        async with create_session_factory(engine)() as session:
+            yield session
+    finally:
+        await engine.dispose()
 
 
 # Ответы подменённого jsonseo: путь → тело ответа или исключение.
