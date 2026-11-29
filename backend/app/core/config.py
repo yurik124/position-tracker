@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.core.constants import (
@@ -57,6 +57,10 @@ class Settings(BaseSettings):
         description="Папка собранного фронтенда (pnpm build)",
     )
     logs_dir: Path = Field(default=ROOT_DIR / DEFAULT_LOGS_DIR_NAME, description="Папка логов")
+    jsonseo_api_key: SecretStr | None = Field(
+        default=None,
+        description="Запасной ключ jsonseo (для Docker); обычно ключ хранится в keyring",
+    )
 
     @field_validator("host")
     @classmethod
