@@ -13,10 +13,49 @@ export class ApiError extends Error {
   }
 }
 
-function hasDetail(body: unknown): body is { detail: string } {
+/** Одна ошибка проверки данных FastAPI (ответ 422 со списком). */
+interface ValidationIssue {
+  msg: string;
+}
+
+function isValidationList(detail: unknown): detail is ValidationIssue[] {
   return (
-    typeof body === "object" && body !== null && "detail" in body && typeof body.detail === "string"
+    Array.isArray(detail) &&
+    detail.every(
+      (item: unknown) =>
+        typeof item === "object" && item !== null && "msg" in item && typeof item.msg === "string",
+    )
   );
+}
+
+/** Текст ошибки из тела ответа: `{"detail": "..."}` или список ошибок проверки. */
+function errorMessage(body: unknown, status: number): string {
+  if (typeof body === "object" && body !== null && "detail" in body) {
+    const { detail } = body;
+    if (typeof detail === "string") {
+      return detail;
+    }
+    if (isValidationList(detail)) {
+      return `Неверные данные: ${detail.map((item) => item.msg).join("; ")}`;
+    }
+  }
+  return `Ошибка сервера: ${status}`;
+}
+
+async function parseResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    let body: unknown = null;
+    try {
+      body = await response.json();
+    } catch {
+      // Тело не JSON — оставляем общий текст.
+    }
+    throw new ApiError(response.status, errorMessage(body, response.status));
+  }
+  if (response.status === 204) {
+    return undefined as T;
+  }
+  return (await response.json()) as T;
 }
 
 /**
@@ -31,17 +70,56 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
     signal,
     headers: { Accept: "application/json" },
   });
-  if (!response.ok) {
-    let message = `Ошибка сервера: ${response.status}`;
-    try {
-      const body: unknown = await response.json();
-      if (hasDetail(body)) {
-        message = body.detail;
-      }
-    } catch {
-      // Тело не JSON — оставляем общий текст.
-    }
-    throw new ApiError(response.status, message);
+  return parseResponse<T>(response);
+}
+
+/**
+ * Запрос к API с телом JSON: POST, PUT или DELETE.
+ *
+ * @param method HTTP-метод.
+ * @param path Путь без префикса.
+ * @param body Тело запроса (необязательно).
+ * @throws ApiError при ответе с кодом ошибки.
+ */
+export async function apiSend<T>(
+  method: "POST" | "PUT" | "DELETE",
+  path: string,
+  body?: unknown,
+): Promise<T> {
+  const response = await fetch(`${API_PREFIX}${path}`, {
+    method,
+    headers:
+      body === undefined
+        ? { Accept: "application/json" }
+        : { Accept: "application/json", "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return parseResponse<T>(response);
+}
+
+/**
+ * Загрузка файла (multipart/form-data).
+ *
+ * @param path Путь без префикса.
+ * @param form Поля формы с файлом.
+ * @throws ApiError при ответе с кодом ошибки.
+ */
+export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  const response = await fetch(`${API_PREFIX}${path}`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    body: form,
+  });
+  return parseResponse<T>(response);
+}
+
+/** Текст ошибки для показа пользователю. */
+export function describeError(error: unknown): string {
+  if (error instanceof ApiError) {
+    return error.message;
   }
-  return (await response.json()) as T;
+  if (error instanceof Error) {
+    return `Нет связи с сервером: ${error.message}`;
+  }
+  return "Неизвестная ошибка";
 }

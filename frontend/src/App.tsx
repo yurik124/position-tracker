@@ -6,13 +6,18 @@ import { NAV_ITEMS } from "@/lib/navigation";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { OverviewPage } from "@/pages/OverviewPage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { SettingsPage } from "@/pages/SettingsPage";
+
+// Разделы, у которых уже есть свои страницы (остальные — заглушки).
+const IMPLEMENTED = new Set(["/", "/settings"]);
 
 export function App() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<OverviewPage />} />
-        {NAV_ITEMS.filter((item) => item.path !== "/").map((item) => (
+        <Route path="/settings" element={<SettingsPage />} />
+        {NAV_ITEMS.filter((item) => !IMPLEMENTED.has(item.path)).map((item) => (
           <Route
             key={item.path}
             path={item.path}

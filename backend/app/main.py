@@ -111,6 +111,9 @@ def create_app(
         version=__version__,
         docs_url=f"{API_V1_PREFIX}/docs",
         openapi_url=f"{API_V1_PREFIX}/openapi.json",
+        # Одна схема на модель для запросов и ответов: так типы фронтенда,
+        # сгенерированные из OpenAPI, не раздваиваются на «-Input» и «-Output».
+        separate_input_output_schemas=False,
         lifespan=_lifespan,
     )
     app.state.settings = settings

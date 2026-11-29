@@ -15,3 +15,29 @@ export type HealthStatus = HealthResponse["status"];
 
 /** Ответ GET /api/v1/version. */
 export type VersionResponse = Schemas["VersionResponse"];
+
+// --- jsonseo и настройки ---
+export type BalanceOut = Schemas["BalanceOut"];
+export type ApiKeyStatus = Schemas["ApiKeyStatus"];
+export type ApiKeySaved = Schemas["ApiKeySaved"];
+export type RegionOut = Schemas["RegionOut"];
+export type RegionSearchResponse = Schemas["RegionSearchResponse"];
+export type SearchEngine = Schemas["SearchEngine"];
+export type Device = Schemas["Device"];
+
+// --- Проекты и профили ---
+export type ProjectIn = Schemas["ProjectIn"];
+export type ProjectOut = Schemas["ProjectOut"];
+export type ProfileIn = Schemas["ProfileIn"];
+export type ProfileOut = Schemas["ProfileOut"];
+export type BuilderRegion = Schemas["BuilderRegion"];
+export type ProfileBatchIn = Schemas["ProfileBatchIn"];
+export type ProfileBatchOut = Schemas["ProfileBatchOut"];
+export type ProfileDefaults = Schemas["ProfileDefaults"];
+
+// --- Модули ---
+export type Feature = Schemas["Feature"];
+export type FeatureScope = Schemas["FeatureScope"];
+export type FeatureSource = Schemas["FeatureSource"];
+export type FeatureStateOut = Schemas["FeatureStateOut"];
+export type FeaturesResponse = Schemas["FeaturesResponse"];

@@ -9,6 +9,7 @@ import { mockApi, renderWithProviders } from "@/test/utils";
 const API_OK = {
   [`${API_PREFIX}/health`]: { status: "ok", database: "ok" },
   [`${API_PREFIX}/version`]: { name: "Позиции", version: "0.1.0" },
+  [`${API_PREFIX}/projects`]: [],
 };
 
 describe("App", () => {
