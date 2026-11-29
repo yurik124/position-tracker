@@ -5,6 +5,11 @@ import { App } from "@/App";
 import { API_PREFIX } from "@/api/client";
 import { mockApi, renderWithProviders } from "@/test/utils";
 
+/** Тело JSON, отправленное в подменённый fetch. */
+function sentBody(init: RequestInit | undefined): unknown {
+  return JSON.parse(init?.body as string);
+}
+
 const PROJECT = {
   id: 1,
   name: "Мой сайт",
@@ -79,7 +84,7 @@ describe("Настройки", () => {
     await waitFor(() => {
       const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
       expect(post).toBeDefined();
-      expect(JSON.parse(String(post?.[1]?.body))).toEqual({
+      expect(sentBody(post?.[1])).toEqual({
         name: "Новый",
         domain: "https://www.new.ru/",
         mirrors: [],
@@ -92,8 +97,8 @@ describe("Настройки", () => {
     mockApi({ ...BASE, [`${API_PREFIX}/projects`]: [] });
     renderWithProviders(<App />, "/settings?tab=profiles");
 
-    expect(await screen.findByText("Сначала создайте проект.")).toBeDefined();
-    expect(screen.getByRole("link", { name: /Создать проект/ })).toBeDefined();
+    expect(await screen.findByRole("link", { name: /Создать проект/ })).toBeDefined();
+    expect(screen.getByText("Сначала создайте проект.")).toBeDefined();
   });
 
   it("модули: показывает итог и меняет значение на уровне", async () => {
@@ -104,8 +109,8 @@ describe("Настройки", () => {
     });
     renderWithProviders(<App />, "/settings?tab=features");
 
-    expect(await screen.findByText("Реклама")).toBeDefined();
-    expect(screen.getAllByText("по умолчанию")).toHaveLength(2);
+    // «Реклама» есть и в меню — ждём таблицу модулей по подписи источника.
+    expect(await screen.findAllByText("по умолчанию")).toHaveLength(2);
     // MCP-сервер настраивается только глобально — на глобальном уровне есть переключатель.
     expect(screen.getAllByRole("radiogroup")).toHaveLength(2);
 
@@ -115,7 +120,7 @@ describe("Настройки", () => {
     await waitFor(() => {
       const put = fetchMock.mock.calls.find(([, init]) => init?.method === "PUT");
       expect(put?.[0]).toBe(`${API_PREFIX}/features/global/0/ads`);
-      expect(JSON.parse(String(put?.[1]?.body))).toEqual({ enabled: false });
+      expect(sentBody(put?.[1])).toEqual({ enabled: false });
     });
   });
 
