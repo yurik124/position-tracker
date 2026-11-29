@@ -30,6 +30,9 @@ build/
 # --- Фронтенд ---
 node_modules/
 frontend/dist/
+# Генерируются из схемы API (position-tracker openapi + pnpm gen:api)
+frontend/openapi.json
+frontend/src/types/openapi.ts
 .pnpm-store/
 *.tsbuildinfo
 

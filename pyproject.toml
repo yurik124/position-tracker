@@ -15,6 +15,8 @@ dependencies = [
     "httpx2>=2.16",
     "tenacity>=9.0",
     "keyring>=25.5",
+    "python-multipart>=0.0.20",  # загрузка файлов (импорт запросов)
+    "openpyxl>=3.1",  # чтение и запись XLSX
 ]
 
 [project.scripts]
@@ -42,6 +44,7 @@ dev = [
     "pytest-asyncio>=0.24",
     # для TestClient (Starlette перешёл с httpx на httpx2)
     "pre-commit>=4.0",
+    "types-openpyxl>=3.1",  # типы openpyxl для mypy --strict
 ]
 
 [tool.ruff]

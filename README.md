@@ -76,6 +76,7 @@ git pull
 | `uv run position-tracker` | Сервер (с миграциями), без открытия браузера |
 | `uv run position-tracker migrate` | Только миграции БД |
 | `uv run alembic revision --autogenerate -m "описание"` | Новая миграция после изменения моделей |
+| `pnpm --dir frontend gen:api` | Типы API для фронтенда из схемы OpenAPI бэкенда (`build` и `typecheck` делают это сами) |
 | `pnpm --dir frontend dev` | Интерфейс с горячей перезагрузкой: http://127.0.0.1:5173 (сервер должен быть запущен) |
 | `uv run pre-commit install` | Проверки ruff и mypy перед каждым коммитом |
 

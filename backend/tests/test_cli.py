@@ -1,5 +1,7 @@
 """Тесты команды position-tracker (миграции и запуск сервера)."""
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -48,3 +50,23 @@ def test_serve_without_open_does_not_open_browser(monkeypatch: pytest.MonkeyPatc
     cli.main([])
 
     assert opened == []
+
+
+def test_openapi_writes_schema(cli_settings: Settings, tmp_path: Path) -> None:
+    output = tmp_path / "out" / "openapi.json"
+
+    cli.main(["openapi", "--output", str(output)])
+
+    schema = json.loads(output.read_text(encoding="utf-8"))
+    assert "/api/v1/health" in schema["paths"]
+    assert "HealthResponse" in schema["components"]["schemas"]
+    assert not cli_settings.database_path.exists()  # БД для схемы не нужна
+
+
+def test_openapi_is_stable(cli_settings: Settings, tmp_path: Path) -> None:
+    first, second = tmp_path / "a.json", tmp_path / "b.json"
+
+    cli.main(["openapi", "--output", str(first)])
+    cli.main(["openapi", "--output", str(second)])
+
+    assert first.read_bytes() == second.read_bytes()

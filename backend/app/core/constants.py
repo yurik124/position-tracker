@@ -31,6 +31,9 @@ DEFAULT_LOGS_DIR_NAME: Final = "logs"
 FRONTEND_DIST_DIR_NAME: Final = "frontend/dist"
 FRONTEND_INDEX_FILE: Final = "index.html"
 
+# Схема OpenAPI для генерации типов фронтенда (относительно корня репозитория, не в git).
+OPENAPI_SCHEMA_FILE_NAME: Final = "frontend/openapi.json"
+
 # База данных SQLite (лежит в папке данных).
 DB_FILE_NAME: Final = "positions.db"
 SQLITE_BUSY_TIMEOUT_MS: Final = 5000

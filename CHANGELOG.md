@@ -2,6 +2,12 @@
 
 Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/).
 
+## [Не выпущено]
+
+### Добавлено
+- Команда `position-tracker openapi` — сохраняет схему API; типы фронтенда генерируются
+  из неё (`pnpm gen:api`), расхождение фронтенда и API ловит проверка типов.
+
 ## [0.2.0] — 2026-11-29
 
 Этап 2 — «Клиент jsonseo».
