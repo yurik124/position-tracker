@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base, TimestampMixin
 from app.db.types import StrEnumType
 from app.models.check_profile import CheckProfile
+from app.models.priority import Priority
 from app.models.project import Project
 
 QUERY_TEXT_MAX_LENGTH = 400
@@ -113,6 +114,7 @@ class Query(TimestampMixin, Base):
 
     project: Mapped[Project] = relationship(lazy="raise")
     group: Mapped[QueryGroup | None] = relationship(lazy="raise")
+    priority: Mapped[Priority | None] = relationship(lazy="raise")
     tags: Mapped[list[Tag]] = relationship(secondary=query_tags, lazy="raise", passive_deletes=True)
     profiles: Mapped[list[CheckProfile]] = relationship(
         secondary=query_profiles, lazy="raise", passive_deletes=True

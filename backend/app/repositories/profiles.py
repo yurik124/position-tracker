@@ -1,5 +1,7 @@
 """Доступ к профилям проверки."""
 
+from collections.abc import Collection
+
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -68,3 +70,27 @@ async def existing_keys(
         statement = statement.where(CheckProfile.id != exclude_id)
     rows = await session.execute(statement)
     return {(engine, device, region_id) for engine, device, region_id in rows}
+
+
+async def get_for_project(
+    session: AsyncSession,
+    project_id: int,
+    profile_ids: Collection[int] | None = None,
+    *,
+    active_only: bool = False,
+) -> list[CheckProfile]:
+    """Профили проекта: все, только активные или только перечисленные.
+
+    Args:
+        session: Сессия БД.
+        project_id: Проект.
+        profile_ids: Нужные ID; чужие и несуществующие пропускаются.
+        active_only: Только активные профили.
+    """
+    statement = select(CheckProfile).where(CheckProfile.project_id == project_id)
+    if profile_ids is not None:
+        statement = statement.where(CheckProfile.id.in_(list(profile_ids)))
+    if active_only:
+        statement = statement.where(CheckProfile.is_active.is_(True))
+    rows = await session.execute(statement.order_by(CheckProfile.id))
+    return list(rows.scalars())

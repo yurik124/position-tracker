@@ -98,6 +98,14 @@ DEFAULT_PROFILE_DEPTH_PAGES: Final = 10
 # Сколько зеркал можно указать у проекта.
 PROJECT_MAX_MIRRORS: Final = 50
 
+# Запросы: постраничный вывод и разбиение длинных списков ID для SQLite.
+QUERIES_PAGE_SIZE_DEFAULT: Final = 100
+QUERIES_PAGE_SIZE_MAX: Final = 1000
+# Сколько запросов можно добавить или изменить за один вызов API.
+QUERIES_BATCH_MAX: Final = 50_000
+# SQLite ограничивает число параметров запроса — длинные IN (...) делим на части.
+SQL_IN_CHUNK_SIZE: Final = 500
+
 # Хранилище секретов (keyring — Диспетчер учётных данных Windows).
 KEYRING_SERVICE_NAME: Final = "position-tracker"
 SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"
