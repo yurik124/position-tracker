@@ -1,7 +1,7 @@
 // Выпадающий список в стиле shadcn/ui.
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -53,11 +53,12 @@ export function SelectContent({
   );
 }
 
-export function SelectItem({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof SelectPrimitive.Item>) {
+type SelectItemProps = ComponentProps<typeof SelectPrimitive.Item> & {
+  /** Пояснение справа (серым): видно только в списке, не в выбранном значении. */
+  hint?: ReactNode;
+};
+
+export function SelectItem({ className, children, hint, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
       className={cn(
@@ -72,6 +73,7 @@ export function SelectItem({
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      {hint !== undefined && <span className="ml-auto pl-4 text-muted-foreground">{hint}</span>}
     </SelectPrimitive.Item>
   );
 }

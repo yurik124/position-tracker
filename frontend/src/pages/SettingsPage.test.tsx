@@ -66,7 +66,7 @@ describe("Настройки", () => {
     expect(row).not.toBeNull();
     expect(within(row as HTMLElement).getByText("15")).toBeDefined();
     expect(within(row as HTMLElement).getByText("текущий")).toBeDefined();
-    expect(screen.getByRole("combobox", { name: "Проект" }).textContent).toContain("Мой сайт");
+    expect(screen.getByRole("combobox", { name: "Проект" }).textContent).toBe("Мой сайт");
   });
 
   it("создаёт проект", async () => {

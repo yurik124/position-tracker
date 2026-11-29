@@ -41,9 +41,8 @@ export function ProjectSwitcher() {
       </SelectTrigger>
       <SelectContent>
         {projects.map((item) => (
-          <SelectItem key={item.id} value={String(item.id)}>
+          <SelectItem key={item.id} value={String(item.id)} hint={item.domain}>
             {item.name}
-            <span className="text-muted-foreground">{item.domain}</span>
           </SelectItem>
         ))}
       </SelectContent>
