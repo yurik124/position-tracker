@@ -1,9 +1,10 @@
 // Раздел «Запросы»: таблица с позициями по профилям, фильтры, добавление, массовые действия.
 import type { RowSelectionState, VisibilityState } from "@tanstack/react-table";
-import { ChevronLeft, ChevronRight, Columns3, FileUp, ListPlus, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Columns3, FileUp, ListPlus, Play, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 
+import { isActive, useCurrentRun } from "@/api/checks";
 import { describeError } from "@/api/client";
 import { useProfiles } from "@/api/projects";
 import {
@@ -26,6 +27,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CheckDialog } from "@/features/checks/CheckDialog";
+import { LastRunNotice } from "@/features/checks/LastRunNotice";
 import { AddQueriesDialog } from "@/features/queries/AddQueriesDialog";
 import { BULK_TITLES, BulkActionDialog } from "@/features/queries/BulkActionDialog";
 import { EditQueryDialog } from "@/features/queries/EditQueryDialog";
@@ -114,6 +117,8 @@ function ProjectQueries({ projectId }: { projectId: number }) {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [addOpen, setAddOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [checkOpen, setCheckOpen] = useState(false);
+  const currentRun = useCurrentRun();
   const [editing, setEditing] = useState<QueryOut | undefined>();
   const [bulkAction, setBulkAction] = useState<BulkAction | undefined>();
 
@@ -251,6 +256,20 @@ function ProjectQueries({ projectId }: { projectId: number }) {
             </DropdownMenuContent>
           </DropdownMenu>
           <Button
+            variant="secondary"
+            size="sm"
+            disabled={isActive(currentRun.data)}
+            title={isActive(currentRun.data) ? "Идёт проверка" : undefined}
+            onClick={() => {
+              setCheckOpen(true);
+            }}
+          >
+            <Play />
+            {selectedIds.length > 0
+              ? `Проверить выбранные (${selectedIds.length})`
+              : "Проверить все"}
+          </Button>
+          <Button
             variant="outline"
             size="sm"
             onClick={() => {
@@ -271,6 +290,8 @@ function ProjectQueries({ projectId }: { projectId: number }) {
           </Button>
         </div>
       </div>
+
+      <LastRunNotice projectId={projectId} />
 
       {selectedIds.length > 0 && (
         <div className="flex items-center gap-3 rounded-md border bg-muted/50 px-3 py-2 text-sm">
@@ -382,6 +403,17 @@ function ProjectQueries({ projectId }: { projectId: number }) {
         onOpenChange={setAddOpen}
         projectId={projectId}
         profiles={profileList}
+      />
+      <CheckDialog
+        open={checkOpen}
+        onOpenChange={setCheckOpen}
+        projectId={projectId}
+        target={selectedIds.length > 0 ? { query_ids: selectedIds } : {}}
+        scopeLabel={
+          selectedIds.length > 0
+            ? `выбранные запросы (${selectedIds.length})`
+            : "все запросы проекта в активных профилях"
+        }
       />
       <ImportDialog
         open={importOpen}

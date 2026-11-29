@@ -193,6 +193,93 @@ describe("Запросы", () => {
     });
   });
 
+  it("показывает оценку стоимости и запускает проверку", async () => {
+    const run = {
+      id: 7,
+      project_id: 1,
+      run_type: "manual",
+      status: "running",
+      created_at: "2026-11-29T10:00:00Z",
+      started_at: "2026-11-29T10:00:00Z",
+      finished_at: null,
+      estimate_low: "0.02",
+      estimate_high: "0.092",
+      actual_cost: "0",
+      tasks_total: 2,
+      tasks_done: 0,
+      tasks_failed: 0,
+      error: null,
+    };
+    const fetchMock = mockApi({
+      ...API,
+      [`POST ${API_PREFIX}/projects/1/checks/estimate`]: {
+        tasks: 2,
+        queries: 2,
+        profiles: [
+          {
+            profile_id: 5,
+            name: "Яндекс · ПК · Москва",
+            queries: 2,
+            depth_pages: 3,
+            ai: true,
+            ads: false,
+            cost: { low: "0.02", high: "0.08" },
+          },
+        ],
+        positions: { low: "0.02", high: "0.06" },
+        ai_answers: { low: "0", high: "0.02" },
+        ads: { low: "0", high: "0" },
+        total: { low: "0.02", high: "0.08" },
+        balance: "61.76",
+        balance_error: null,
+        affordable: true,
+      },
+      [`POST ${API_PREFIX}/projects/1/checks`]: run,
+      [`${API_PREFIX}/checks/7`]: run,
+    });
+    renderWithProviders(<App />, "/queries");
+    await screen.findByText("купить ноутбук");
+
+    fireEvent.click(screen.getByRole("button", { name: "Проверить все" }));
+
+    expect(await screen.findByText("Итого")).toBeDefined();
+    expect(screen.getByText(/61,76/)).toBeDefined();
+    expect(screen.getByText("ИИ-ответы", { selector: "span" })).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: "Запустить" }));
+
+    const progress = await screen.findByRole("status", { name: "Ход проверки" });
+    expect(progress.textContent).toContain("0 из 2");
+    const start = fetchMock.mock.calls.find(
+      ([url, init]) => url === `${API_PREFIX}/projects/1/checks` && init?.method === "POST",
+    );
+    expect(sentBody(start?.[1])).toEqual({});
+  });
+
+  it("блокирует запуск, если не хватает баланса", async () => {
+    mockApi({
+      ...API,
+      [`POST ${API_PREFIX}/projects/1/checks/estimate`]: {
+        tasks: 2,
+        queries: 2,
+        profiles: [],
+        positions: { low: "0.02", high: "0.06" },
+        ai_answers: { low: "0", high: "0" },
+        ads: { low: "0", high: "0" },
+        total: { low: "0.02", high: "0.06" },
+        balance: "0.01",
+        balance_error: null,
+        affordable: false,
+      },
+    });
+    renderWithProviders(<App />, "/queries");
+    await screen.findByText("купить ноутбук");
+
+    fireEvent.click(screen.getByRole("button", { name: "Проверить все" }));
+
+    expect(await screen.findByText(/Баланса не хватает/)).toBeDefined();
+    expect(screen.getByRole("button", { name: "Запустить" }).hasAttribute("disabled")).toBe(true);
+  });
+
   it("предлагает создать проект, если проектов нет", async () => {
     mockApi({ ...API, [`${API_PREFIX}/projects`]: [] });
     renderWithProviders(<App />, "/queries");

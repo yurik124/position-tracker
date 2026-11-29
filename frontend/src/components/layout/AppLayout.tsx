@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router";
 
 import { ProjectSwitcher } from "@/components/project/ProjectSwitcher";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { CheckProgress } from "@/features/checks/CheckProgress";
 import { NAV_ITEMS } from "@/lib/navigation";
 
 import { Sidebar } from "./Sidebar";
@@ -32,6 +33,7 @@ export function AppLayout() {
         <main className="flex-1 overflow-y-auto p-6">
           <Outlet />
         </main>
+        <CheckProgress />
       </div>
     </div>
   );
