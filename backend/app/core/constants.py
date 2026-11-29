@@ -106,6 +106,14 @@ QUERIES_BATCH_MAX: Final = 50_000
 # SQLite ограничивает число параметров запроса — длинные IN (...) делим на части.
 SQL_IN_CHUNK_SIZE: Final = 500
 
+# Импорт запросов из CSV/XLSX.
+IMPORT_MAX_FILE_BYTES: Final = 10 * 1024 * 1024
+IMPORT_MAX_ROWS: Final = QUERIES_BATCH_MAX
+IMPORT_PREVIEW_ROWS: Final = 20
+# Разобранный файл ждёт импорта в памяти не дольше часа; хранятся последние несколько.
+IMPORT_UPLOAD_TTL_SECONDS: Final = 3600
+IMPORT_UPLOADS_KEEP: Final = 5
+
 # Хранилище секретов (keyring — Диспетчер учётных данных Windows).
 KEYRING_SERVICE_NAME: Final = "position-tracker"
 SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"

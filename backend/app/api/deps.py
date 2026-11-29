@@ -13,6 +13,7 @@ from app.clients.jsonseo.client import JsonSeoClient
 from app.core.secrets import SecretStore
 from app.db.session import get_session
 from app.services.account import JsonSeoClientFactory
+from app.services.query_import import ImportStore
 
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
@@ -35,6 +36,13 @@ def get_jsonseo_client_factory(request: Request) -> JsonSeoClientFactory:
     return factory
 
 
+def get_import_store(request: Request) -> ImportStore:
+    """Разобранные файлы импорта, ожидающие подтверждения."""
+    store: ImportStore = request.app.state.import_store
+    return store
+
+
 SecretStoreDep = Annotated[SecretStore, Depends(get_secret_store)]
 JsonSeoClientDep = Annotated[JsonSeoClient, Depends(get_jsonseo_client)]
 JsonSeoClientFactoryDep = Annotated[JsonSeoClientFactory, Depends(get_jsonseo_client_factory)]
+ImportStoreDep = Annotated[ImportStore, Depends(get_import_store)]

@@ -84,7 +84,7 @@ class QueriesAddIn(QueryAttributes):
 class RowIssue(BaseModel):
     """Строка, которую не удалось добавить, или замечание к ней."""
 
-    row: int = Field(description="Номер строки (с 1)")
+    row: int = Field(description="Номер строки (с 1; в файле — среди непустых строк)")
     text: str = Field(description="Текст строки")
     reason: str = Field(description="Причина")
 

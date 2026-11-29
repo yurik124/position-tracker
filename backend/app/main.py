@@ -19,6 +19,7 @@ from app.core.version import __version__
 from app.db.session import create_engine, create_session_factory
 from app.frontend import mount_frontend
 from app.services.account import JSONSEO_KEY_TITLE, JsonSeoClientFactory
+from app.services.query_import import ImportStore
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +98,7 @@ def create_app(
     app.state.settings = settings
     app.state.secret_store = secret_store or create_secret_store(settings)
     app.state.jsonseo_client_factory = jsonseo_client_factory
+    app.state.import_store = ImportStore()
     app.add_exception_handler(AppError, _app_error_handler)
     app.include_router(api_router, prefix=API_V1_PREFIX)
     mount_frontend(app, settings.frontend_dist_dir)  # обязательно после маршрутов API

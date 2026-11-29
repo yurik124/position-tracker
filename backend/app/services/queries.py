@@ -298,6 +298,7 @@ async def upsert_queries(
         else:
             duplicates += 1
     await session.commit()
+    all_issues.sort(key=lambda issue: issue.row)
     logger.info(
         "Запросы проекта %s: добавлено %s, обновлено %s, дублей %s, пропущено строк %s",
         project_id,
