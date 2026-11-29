@@ -42,6 +42,10 @@ def setup_logging(settings: Settings) -> None:
             "uvicorn": {"handlers": [], "propagate": True},
             "uvicorn.error": {"handlers": [], "propagate": True},
             "uvicorn.access": {"handlers": [], "propagate": True, "level": "WARNING"},
+            # HTTP-клиент пишет каждый запрос на английском — свой журнал запросов к jsonseo
+            # ведёт транспорт (уровень DEBUG), а отсюда нужны только предупреждения.
+            "httpx2": {"handlers": [], "propagate": True, "level": "WARNING"},
+            "httpcore2": {"handlers": [], "propagate": True, "level": "WARNING"},
         },
     }
     logging.config.dictConfig(config)
