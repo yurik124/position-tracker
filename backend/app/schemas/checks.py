@@ -75,3 +75,23 @@ class CheckRunOut(BaseModel):
     tasks_done: int = Field(description="Выполнено")
     tasks_failed: int = Field(description="С ошибкой")
     error: str | None = Field(description="Причина остановки или ошибки")
+
+
+class LatestPositionOut(BaseModel):
+    """Последняя позиция запроса в профиле и изменение к предыдущей проверке."""
+
+    query_id: int
+    profile_id: int
+    checked_at: datetime = Field(description="Когда проверено (UTC)")
+    organic_position: int | None = Field(description="Позиция среди органики; нет — не найден")
+    actual_position: int | None = Field(description="Позиция среди всех карточек")
+    url: str | None = Field(description="Найденная страница сайта")
+    depth_pages: int = Field(description="Глубина проверки, страниц")
+    has_ai_answer: bool = Field(description="В выдаче был ИИ-ответ")
+    cited_in_ai: bool = Field(description="Сайт цитируется в ИИ-ответе")
+    site_in_ads: bool = Field(description="Сайт есть в рекламе")
+    has_previous: bool = Field(description="Есть предыдущая проверка")
+    previous_position: int | None = Field(description="Позиция в предыдущей проверке")
+    change: int | None = Field(
+        description="Изменение: больше нуля — выросла; нет — одна из позиций не найдена"
+    )

@@ -10,7 +10,9 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.clients.jsonseo.client import JsonSeoClient
+from app.clients.jsonseo.engines import GoogleClient, YandexClient
 from app.clients.jsonseo.http import ApiKeyProvider, JsonSeoTransport
+from app.clients.search_engine import SearchEngine, SearchEngineClient
 from app.core.config import Settings, get_settings
 from app.core.constants import API_V1_PREFIX, APP_NAME, SECRET_JSONSEO_API_KEY
 from app.core.exceptions import AppError
@@ -19,6 +21,7 @@ from app.core.version import __version__
 from app.db.session import create_engine, create_session_factory
 from app.frontend import mount_frontend
 from app.services.account import JSONSEO_KEY_TITLE, JsonSeoClientFactory
+from app.services.checks.runner import CheckRunner
 from app.services.query_import import ImportStore
 
 logger = logging.getLogger(__name__)
@@ -32,6 +35,8 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.session_factory = create_session_factory(engine)
     http_client = httpx2.AsyncClient()
     _setup_jsonseo(app, http_client)
+    runner = _setup_runner(app)
+    await runner.recover()
     logger.info(
         "Запуск «%s» %s на http://%s:%s", APP_NAME, __version__, settings.host, settings.port
     )
@@ -39,6 +44,7 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         yield
     finally:
+        await runner.shutdown()
         await http_client.aclose()
         await engine.dispose()
         logger.info("Остановка приложения")
@@ -59,6 +65,18 @@ def _setup_jsonseo(app: FastAPI, http_client: httpx2.AsyncClient) -> None:
     app.state.jsonseo_client = factory(
         lambda: store.require(SECRET_JSONSEO_API_KEY, JSONSEO_KEY_TITLE)
     )
+
+
+def _setup_runner(app: FastAPI) -> CheckRunner:
+    """Создаёт движок проверок с клиентами Яндекса и Google поверх общего клиента jsonseo."""
+    client: JsonSeoClient = app.state.jsonseo_client
+    engines: dict[SearchEngine, SearchEngineClient] = {
+        SearchEngine.YANDEX: YandexClient(client),
+        SearchEngine.GOOGLE: GoogleClient(client),
+    }
+    runner = CheckRunner(app.state.session_factory, engines.__getitem__)
+    app.state.check_runner = runner
+    return runner
 
 
 async def _app_error_handler(_request: Request, exc: Exception) -> JSONResponse:

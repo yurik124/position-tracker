@@ -114,6 +114,9 @@ IMPORT_PREVIEW_ROWS: Final = 20
 IMPORT_UPLOAD_TTL_SECONDS: Final = 3600
 IMPORT_UPLOADS_KEEP: Final = 5
 
+# Ход проверки (SSE): как часто отправлять состояние запуска, секунды.
+CHECK_EVENTS_INTERVAL_SECONDS: Final = 1.0
+
 # Хранилище секретов (keyring — Диспетчер учётных данных Windows).
 KEYRING_SERVICE_NAME: Final = "position-tracker"
 SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"
