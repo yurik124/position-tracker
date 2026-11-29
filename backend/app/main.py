@@ -4,16 +4,21 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import httpx2
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
+from app.clients.jsonseo.client import JsonSeoClient
+from app.clients.jsonseo.http import ApiKeyProvider, JsonSeoTransport
 from app.core.config import Settings, get_settings
-from app.core.constants import API_V1_PREFIX, APP_NAME
+from app.core.constants import API_V1_PREFIX, APP_NAME, SECRET_JSONSEO_API_KEY
 from app.core.exceptions import AppError
+from app.core.secrets import SecretStore, create_secret_store
 from app.core.version import __version__
 from app.db.session import create_engine, create_session_factory
 from app.frontend import mount_frontend
+from app.services.account import JSONSEO_KEY_TITLE, JsonSeoClientFactory
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +29,8 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings: Settings = app.state.settings
     engine = create_engine(settings)
     app.state.session_factory = create_session_factory(engine)
+    http_client = httpx2.AsyncClient()
+    _setup_jsonseo(app, http_client)
     logger.info(
         "Запуск «%s» %s на http://%s:%s", APP_NAME, __version__, settings.host, settings.port
     )
@@ -31,8 +38,26 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         yield
     finally:
+        await http_client.aclose()
         await engine.dispose()
         logger.info("Остановка приложения")
+
+
+def _setup_jsonseo(app: FastAPI, http_client: httpx2.AsyncClient) -> None:
+    """Создаёт клиент jsonseo: один транспорт — общий лимит параллельности.
+
+    Если фабрика клиентов уже задана (в тестах), она не заменяется.
+    """
+    store: SecretStore = app.state.secret_store
+
+    def default_factory(api_key: ApiKeyProvider) -> JsonSeoClient:
+        return JsonSeoClient(JsonSeoTransport(api_key, http_client=http_client))
+
+    factory: JsonSeoClientFactory = app.state.jsonseo_client_factory or default_factory
+    app.state.jsonseo_client_factory = factory
+    app.state.jsonseo_client = factory(
+        lambda: store.require(SECRET_JSONSEO_API_KEY, JSONSEO_KEY_TITLE)
+    )
 
 
 async def _app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
@@ -42,7 +67,12 @@ async def _app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    secret_store: SecretStore | None = None,
+    jsonseo_client_factory: JsonSeoClientFactory | None = None,
+) -> FastAPI:
     """Создаёт приложение FastAPI.
 
     Миграции здесь не применяются — это делает команда запуска (``app.cli``)
@@ -50,6 +80,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     Args:
         settings: Настройки; если не переданы — читаются из окружения и ``.env``.
+        secret_store: Хранилище секретов; по умолчанию — keyring + ``.env``.
+        jsonseo_client_factory: Фабрика клиентов jsonseo (в тестах — без сети).
 
     Returns:
         Готовое приложение с подключёнными маршрутами.
@@ -63,6 +95,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=_lifespan,
     )
     app.state.settings = settings
+    app.state.secret_store = secret_store or create_secret_store(settings)
+    app.state.jsonseo_client_factory = jsonseo_client_factory
     app.add_exception_handler(AppError, _app_error_handler)
     app.include_router(api_router, prefix=API_V1_PREFIX)
     mount_frontend(app, settings.frontend_dist_dir)  # обязательно после маршрутов API

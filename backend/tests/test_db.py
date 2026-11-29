@@ -42,7 +42,7 @@ def test_upgrade_creates_schema(migrated_settings: Settings) -> None:
     assert get_current_revision(db_path) == get_head_revision(config)
     with closing(sqlite3.connect(db_path)) as connection:
         tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master")}
-    assert "app_settings" in tables
+    assert {"app_settings", "region_cache"} <= tables
 
 
 def test_no_backup_for_new_or_actual_db(settings: Settings) -> None:

@@ -96,6 +96,26 @@ class KeyringBackend:
             raise AppError(msg) from exc
 
 
+class MemoryBackend:
+    """Хранилище в памяти — для тестов (настоящий keyring не трогается)."""
+
+    def __init__(self) -> None:
+        """Создаёт пустое хранилище."""
+        self.values: dict[str, str] = {}
+
+    def get(self, name: str) -> str | None:
+        """Возвращает значение или ``None``."""
+        return self.values.get(name)
+
+    def set(self, name: str, value: str) -> None:
+        """Сохраняет значение."""
+        self.values[name] = value
+
+    def delete(self, name: str) -> None:
+        """Удаляет значение, если оно есть."""
+        self.values.pop(name, None)
+
+
 class SecretStore:
     """Доступ к секретам: сначала keyring, затем запасные значения из окружения.
 

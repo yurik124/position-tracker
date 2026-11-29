@@ -91,3 +91,8 @@ JSONSEO_REGIONS_MAX: Final = 30
 # Хранилище секретов (keyring — Диспетчер учётных данных Windows).
 KEYRING_SERVICE_NAME: Final = "position-tracker"
 SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"
+
+# Кэш поиска регионов (/yandex/regions, /google/regions): регионы почти не меняются.
+REGION_CACHE_TTL_DAYS: Final = 30
+REGION_QUERY_MIN_LENGTH: Final = 2
+REGION_QUERY_MAX_LENGTH: Final = 100
