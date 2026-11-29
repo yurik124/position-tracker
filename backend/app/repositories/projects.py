@@ -9,7 +9,7 @@ from app.models import CheckProfile, Project, Query, QueryGroup
 ProjectRow = tuple[Project, int, int]
 
 
-def _with_counts() -> Select[tuple[Project, int, int]]:
+def _with_counts() -> Select[Project, int, int]:
     """Запрос проектов с числом профилей и запросов."""
     profiles = (
         select(func.count(CheckProfile.id))
@@ -40,15 +40,20 @@ async def get(session: AsyncSession, project_id: int) -> Project | None:
 async def name_taken(session: AsyncSession, name: str, exclude_id: int | None = None) -> bool:
     """Есть ли другой проект с таким названием (без учёта регистра).
 
+    Сравнение — в Python: ``lower()`` в SQLite не понимает кириллицу.
+    Проектов немного, поэтому читаем все названия.
+
     Args:
         session: Сессия БД.
         name: Название.
         exclude_id: Проект, который не учитывать (при изменении).
     """
-    statement = select(Project.id).where(func.lower(Project.name) == name.lower())
-    if exclude_id is not None:
-        statement = statement.where(Project.id != exclude_id)
-    return (await session.execute(statement.limit(1))).first() is not None
+    rows = await session.execute(select(Project.id, Project.name))
+    wanted = name.casefold()
+    return any(
+        project_id != exclude_id and project_name.casefold() == wanted
+        for project_id, project_name in rows
+    )
 
 
 async def group_ids(session: AsyncSession, project_id: int) -> list[int]:

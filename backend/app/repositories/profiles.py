@@ -12,7 +12,7 @@ ProfileRow = tuple[CheckProfile, int]
 ProfileKey = tuple[SearchEngine, Device, int]
 
 
-def _with_counts() -> Select[tuple[CheckProfile, int]]:
+def _with_counts() -> Select[CheckProfile, int]:
     """Запрос профилей с числом запросов."""
     queries = (
         select(func.count())
