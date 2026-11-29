@@ -22,6 +22,7 @@ from app.core.constants import (
     DEFAULT_PORT,
     ENV_FILE_NAME,
     ENV_PREFIX,
+    FRONTEND_DIST_DIR_NAME,
 )
 
 # Корень репозитория: backend/app/core/config.py → четыре уровня вверх.
@@ -51,6 +52,10 @@ class Settings(BaseSettings):
     data_dir: Path = Field(
         default=ROOT_DIR / DEFAULT_DATA_DIR_NAME, description="Папка с БД и данными"
     )
+    frontend_dist_dir: Path = Field(
+        default=ROOT_DIR / FRONTEND_DIST_DIR_NAME,
+        description="Папка собранного фронтенда (pnpm build)",
+    )
     logs_dir: Path = Field(default=ROOT_DIR / DEFAULT_LOGS_DIR_NAME, description="Папка логов")
 
     @field_validator("host")
@@ -63,7 +68,7 @@ class Settings(BaseSettings):
             raise ValueError(msg)
         return value
 
-    @field_validator("data_dir", "logs_dir")
+    @field_validator("data_dir", "logs_dir", "frontend_dist_dir")
     @classmethod
     def _resolve_relative(cls, value: Path) -> Path:
         """Относительные пути считаются от корня репозитория."""

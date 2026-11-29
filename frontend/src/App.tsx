@@ -1,0 +1,26 @@
+// Маршруты приложения.
+import { Route, Routes } from "react-router";
+
+import { AppLayout } from "@/components/layout/AppLayout";
+import { NAV_ITEMS } from "@/lib/navigation";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+import { OverviewPage } from "@/pages/OverviewPage";
+import { PlaceholderPage } from "@/pages/PlaceholderPage";
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<OverviewPage />} />
+        {NAV_ITEMS.filter((item) => item.path !== "/").map((item) => (
+          <Route
+            key={item.path}
+            path={item.path}
+            element={<PlaceholderPage title={item.title} stage={item.stage} />}
+          />
+        ))}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

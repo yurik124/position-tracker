@@ -13,6 +13,7 @@ from app.core.constants import API_V1_PREFIX, APP_NAME
 from app.core.exceptions import AppError
 from app.core.version import __version__
 from app.db.session import create_engine, create_session_factory
+from app.frontend import mount_frontend
 
 logger = logging.getLogger(__name__)
 
@@ -64,4 +65,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.add_exception_handler(AppError, _app_error_handler)
     app.include_router(api_router, prefix=API_V1_PREFIX)
+    mount_frontend(app, settings.frontend_dist_dir)  # обязательно после маршрутов API
     return app

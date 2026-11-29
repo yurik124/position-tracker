@@ -1,0 +1,37 @@
+// Помощники тестов: отрисовка с провайдерами и подмена ответов API.
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, type RenderResult } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router";
+import { vi } from "vitest";
+
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+
+/** Отрисовывает компонент с QueryClient, темой и роутером на адресе `path`. */
+export function renderWithProviders(ui: ReactElement, path = "/"): RenderResult {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
+      </ThemeProvider>
+    </QueryClientProvider>,
+  );
+}
+
+/** Подменяет fetch: ответ берётся из словаря «путь → JSON», остальное — 404. */
+export function mockApi(responses: Record<string, unknown>): void {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((input: RequestInfo | URL) => {
+      const url =
+        typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      const body = responses[url];
+      return Promise.resolve(
+        body === undefined
+          ? new Response(JSON.stringify({ detail: "Не найдено" }), { status: 404 })
+          : new Response(JSON.stringify(body), { status: 200 }),
+      );
+    }),
+  );
+}

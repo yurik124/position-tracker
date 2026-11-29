@@ -1,0 +1,34 @@
+// Каркас страницы: меню слева, шапка с заголовком раздела, содержимое.
+import { Outlet, useLocation } from "react-router";
+
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { NAV_ITEMS } from "@/lib/navigation";
+
+import { Sidebar } from "./Sidebar";
+
+function useSectionTitle(): string {
+  const { pathname } = useLocation();
+  const item = NAV_ITEMS.find((nav) =>
+    nav.path === "/" ? pathname === "/" : pathname.startsWith(nav.path),
+  );
+  return item?.title ?? "Страница не найдена";
+}
+
+export function AppLayout() {
+  const title = useSectionTitle();
+
+  return (
+    <div className="flex h-screen overflow-hidden">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 shrink-0 items-center justify-between border-b px-6">
+          <h1 className="text-lg font-semibold">{title}</h1>
+          <ThemeToggle />
+        </header>
+        <main className="flex-1 overflow-y-auto p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
