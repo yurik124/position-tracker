@@ -3,6 +3,7 @@
 from typing import Any
 
 import pytest
+import uvicorn
 
 from app import cli
 from app.core.config import Settings
@@ -26,7 +27,7 @@ def test_serve_migrates_and_runs_server(
 ) -> None:
     calls: dict[str, Any] = {}
     opened: list[str] = []
-    monkeypatch.setattr(cli.uvicorn, "run", lambda _app, **kwargs: calls.update(kwargs))
+    monkeypatch.setattr(uvicorn, "run", lambda _app, **kwargs: calls.update(kwargs))
     monkeypatch.setattr(cli, "_open_browser_later", opened.append)
 
     cli.main(["serve", "--open"])
@@ -41,7 +42,7 @@ def test_serve_migrates_and_runs_server(
 @pytest.mark.usefixtures("cli_settings")
 def test_serve_without_open_does_not_open_browser(monkeypatch: pytest.MonkeyPatch) -> None:
     opened: list[str] = []
-    monkeypatch.setattr(cli.uvicorn, "run", lambda _app, **_kwargs: None)
+    monkeypatch.setattr(uvicorn, "run", lambda _app, **_kwargs: None)
     monkeypatch.setattr(cli, "_open_browser_later", opened.append)
 
     cli.main([])
