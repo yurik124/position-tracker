@@ -1,0 +1,22 @@
+# Проверки перед каждым коммитом (у пользователя).
+# Установка один раз: uv run pre-commit install
+# Хуки локальные: используют версии ruff и mypy из uv.lock.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff (линтер)
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff (форматирование)
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (типы)
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false

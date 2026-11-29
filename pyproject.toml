@@ -30,8 +30,73 @@ path = "backend/app/core/version.py"
 [tool.hatch.build.targets.wheel]
 packages = ["backend/app"]
 
+[dependency-groups]
+# Инструменты разработки: ставятся командой uv sync (группа dev по умолчанию).
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",
+    "pre-commit>=4.0",
+]
+
 [tool.ruff]
-# Полная настройка линтеров — на шаге 4.
 line-length = 100
 target-version = "py312"
 src = ["backend"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # порядок импортов
+    "N",        # имена
+    "D",        # docstring
+    "UP",       # современный синтаксис
+    "B",        # частые ошибки
+    "A",        # затенение встроенных имён
+    "C4",       # comprehensions
+    "SIM",      # упрощения
+    "RET",      # return
+    "ARG",      # неиспользуемые аргументы
+    "PTH",      # pathlib вместо os.path
+    "DTZ",      # даты без часового пояса
+    "T20",      # print
+    "ASYNC",    # ошибки в async-коде
+    "ANN",      # аннотации типов
+    "RUF",      # правила ruff
+]
+ignore = [
+    # Кириллица в строках, комментариях и docstring — это нормально.
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Тесты: docstring не обязательны.
+"backend/tests/**" = ["D"]
+# Файлы миграций — не пакет Python.
+"backend/app/db/migrations/**" = ["D"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+mypy_path = "backend"
+files = ["backend/app", "backend/tests"]
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"

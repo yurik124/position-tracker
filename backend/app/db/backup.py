@@ -25,7 +25,7 @@ def backup_database(db_path: Path, backup_dir: Path, prefix: str, keep: int) -> 
         Путь к созданной копии.
     """
     backup_dir.mkdir(parents=True, exist_ok=True)
-    timestamp = utc_now().strftime("%Y%m%d-%H%M%S")
+    timestamp = utc_now().strftime("%Y%m%d-%H%M%S-%f")
     target = backup_dir / f"{prefix}{timestamp}.db"
 
     with closing(sqlite3.connect(db_path)) as source, closing(sqlite3.connect(target)) as dest:

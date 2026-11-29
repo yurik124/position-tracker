@@ -1,10 +1,10 @@
 """Подключение к SQLite: движок, фабрика сессий, зависимость FastAPI."""
 
 from collections.abc import AsyncIterator
-from typing import Any
 
 from fastapi import Request
 from sqlalchemy import event
+from sqlalchemy.engine.interfaces import DBAPIConnection
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -40,7 +40,9 @@ def create_engine(settings: Settings, *, foreign_keys: bool = True) -> AsyncEngi
     ]
 
     @event.listens_for(engine.sync_engine, "connect")
-    def _set_sqlite_pragmas(dbapi_connection: Any, _record: ConnectionPoolEntry) -> None:
+    def _set_sqlite_pragmas(
+        dbapi_connection: DBAPIConnection, _record: ConnectionPoolEntry
+    ) -> None:
         cursor = dbapi_connection.cursor()
         for pragma in pragmas:
             cursor.execute(pragma)
