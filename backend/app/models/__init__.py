@@ -4,9 +4,10 @@
 при автогенерации миграций.
 """
 
+from app.core.features import FeatureScope
 from app.models.app_setting import AppSetting
 from app.models.check_profile import CheckProfile
-from app.models.feature_setting import FeatureScope, FeatureSetting
+from app.models.feature_setting import FeatureSetting
 from app.models.priority import Priority
 from app.models.project import Project
 from app.models.query import Query, QueryGroup, QuerySource, Tag, query_profiles, query_tags
