@@ -1,0 +1,45 @@
+# --- Секреты (никогда не коммитить) ---
+.env
+.env.*
+!.env.example
+*.token
+secrets/
+
+# --- Данные программы ---
+data/
+logs/
+backups/
+*.db
+*.db-wal
+*.db-shm
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- Фронтенд ---
+node_modules/
+frontend/dist/
+.pnpm-store/
+*.tsbuildinfo
+
+# --- Редакторы и ОС ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Локальные настройки Claude Code ---
+.claude/settings.local.json
