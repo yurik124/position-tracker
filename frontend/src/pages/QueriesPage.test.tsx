@@ -142,6 +142,57 @@ describe("Запросы", () => {
     });
   });
 
+  it("импортирует файл с выбранным сопоставлением колонок", async () => {
+    const fetchMock = mockApi({
+      ...API,
+      [`POST ${API_PREFIX}/projects/1/import/preview`]: {
+        upload_id: "u1",
+        file_name: "запросы.csv",
+        file_type: "csv",
+        encoding: "utf-8-sig",
+        delimiter: ";",
+        total_rows: 3,
+        width: 2,
+        rows: [
+          ["Запрос", "Группа"],
+          ["купить ноутбук", "Ноутбуки"],
+          ["планшет", ""],
+        ],
+        has_header: true,
+        mapping: { query: 0, group: 1 },
+      },
+      [`POST ${API_PREFIX}/projects/1/import`]: {
+        added: 2,
+        updated: 0,
+        duplicates: 0,
+        issues: [],
+        total_rows: 2,
+      },
+    });
+    renderWithProviders(<App />, "/queries");
+    await screen.findByText("купить ноутбук");
+
+    fireEvent.click(screen.getByRole("button", { name: "Импорт" }));
+    const file = new File(["Запрос;Группа\n"], "запросы.csv", { type: "text/csv" });
+    fireEvent.change(screen.getByLabelText("Файл"), { target: { files: [file] } });
+
+    expect(await screen.findByText(/строк с данными — 2/)).toBeDefined();
+    expect(screen.getByRole("combobox", { name: "Поле колонки «Запрос»" }).textContent).toBe(
+      "Запрос",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Импортировать" }));
+
+    expect(await screen.findByText("Добавлено: 2")).toBeDefined();
+    const post = fetchMock.mock.calls.find(([url]) => url === `${API_PREFIX}/projects/1/import`);
+    expect(sentBody(post?.[1])).toEqual({
+      upload_id: "u1",
+      mapping: { query: 0, group: 1 },
+      has_header: true,
+      update_existing: false,
+      profile_ids: [5],
+    });
+  });
+
   it("предлагает создать проект, если проектов нет", async () => {
     mockApi({ ...API, [`${API_PREFIX}/projects`]: [] });
     renderWithProviders(<App />, "/queries");

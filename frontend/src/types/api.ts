@@ -59,3 +59,9 @@ export type RowIssue = Schemas["RowIssue"];
 
 // --- Проверки ---
 export type LatestPositionOut = Schemas["LatestPositionOut"];
+
+// --- Импорт ---
+export type ImportField = Schemas["ImportField"];
+export type ImportPreview = Schemas["ImportPreview"];
+export type ImportIn = Schemas["ImportIn"];
+export type ImportResult = Schemas["ImportResult"];

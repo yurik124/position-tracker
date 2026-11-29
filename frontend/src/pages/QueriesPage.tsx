@@ -1,6 +1,6 @@
 // Раздел «Запросы»: таблица с позициями по профилям, фильтры, добавление, массовые действия.
 import type { RowSelectionState, VisibilityState } from "@tanstack/react-table";
-import { ChevronLeft, ChevronRight, Columns3, ListPlus, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Columns3, FileUp, ListPlus, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 
@@ -30,6 +30,7 @@ import { AddQueriesDialog } from "@/features/queries/AddQueriesDialog";
 import { BULK_TITLES, BulkActionDialog } from "@/features/queries/BulkActionDialog";
 import { EditQueryDialog } from "@/features/queries/EditQueryDialog";
 import { ALL, FilterSelect } from "@/features/queries/FilterSelect";
+import { ImportDialog } from "@/features/queries/ImportDialog";
 import { QueriesTable } from "@/features/queries/QueriesTable";
 import { buildPositionMap, profileColumnId } from "@/features/queries/query-utils";
 import { useCurrentProject } from "@/lib/project-context";
@@ -112,6 +113,7 @@ function ProjectQueries({ projectId }: { projectId: number }) {
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
   const [addOpen, setAddOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [editing, setEditing] = useState<QueryOut | undefined>();
   const [bulkAction, setBulkAction] = useState<BulkAction | undefined>();
 
@@ -249,6 +251,16 @@ function ProjectQueries({ projectId }: { projectId: number }) {
             </DropdownMenuContent>
           </DropdownMenu>
           <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setImportOpen(true);
+            }}
+          >
+            <FileUp />
+            Импорт
+          </Button>
+          <Button
             size="sm"
             onClick={() => {
               setAddOpen(true);
@@ -368,6 +380,12 @@ function ProjectQueries({ projectId }: { projectId: number }) {
       <AddQueriesDialog
         open={addOpen}
         onOpenChange={setAddOpen}
+        projectId={projectId}
+        profiles={profileList}
+      />
+      <ImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
         projectId={projectId}
         profiles={profileList}
       />
