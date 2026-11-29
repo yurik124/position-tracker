@@ -9,8 +9,8 @@ import pytest
 from alembic import command
 from sqlalchemy import create_engine as create_sync_engine
 
-from app.core.config import Settings
-from app.core.constants import PRE_MIGRATION_BACKUP_PREFIX
+from app.core.config import ROOT_DIR, Settings
+from app.core.constants import ALEMBIC_INI_NAME, PRE_MIGRATION_BACKUP_PREFIX
 from app.db.backup import backup_database
 from app.db.migrate import (
     build_alembic_config,
@@ -72,6 +72,11 @@ def test_backup_rotation(tmp_path: Path) -> None:
         backup_database(db_path, backup_dir, prefix="test-", keep=2)
 
     assert len(list(backup_dir.glob("test-*.db"))) == 2
+
+
+def test_alembic_ini_is_ascii() -> None:
+    # Alembic читает alembic.ini в кодировке системы: кириллица ломает запуск.
+    (ROOT_DIR / ALEMBIC_INI_NAME).read_bytes().decode("ascii")
 
 
 def test_current_revision_of_missing_db(tmp_path: Path) -> None:
