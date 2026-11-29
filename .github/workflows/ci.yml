@@ -1,5 +1,6 @@
 # Проверки при каждом push и pull request в main.
-# Бэкенд — на Windows (целевая ОС), фронтенд — на Linux (быстрее).
+# Всё выполняется на Windows (целевая ОС) теми же скриптами, что у пользователя:
+# setup.bat (установка и сборка) и check.bat (линтеры, типы, тесты).
 name: CI
 
 on:
@@ -18,10 +19,10 @@ permissions:
   contents: read
 
 jobs:
-  backend:
-    name: Бэкенд (Windows)
+  windows:
+    name: Windows — setup.bat и check.bat
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -29,31 +30,6 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-
-      - name: Python и зависимости (строго по uv.lock)
-        run: uv sync --locked
-
-      - name: ruff — линтер
-        run: uv run ruff check
-
-      - name: ruff — форматирование
-        run: uv run ruff format --check
-
-      - name: mypy — типы
-        run: uv run mypy
-
-      - name: pytest — тесты
-        run: uv run pytest
-
-  frontend:
-    name: Фронтенд
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v5
 
       - name: Установка Node.js
         uses: actions/setup-node@v5
@@ -63,20 +39,11 @@ jobs:
       - name: Установка pnpm
         run: npm install -g pnpm@12
 
-      - name: Зависимости (строго по pnpm-lock.yaml)
-        run: pnpm install --frozen-lockfile
+      - name: uv.lock соответствует pyproject.toml
+        run: uv lock --check
 
-      - name: TypeScript — типы
-        run: pnpm typecheck
+      - name: setup.bat
+        run: .\setup.bat
 
-      - name: ESLint — линтер
-        run: pnpm lint
-
-      - name: Prettier — форматирование
-        run: pnpm format:check
-
-      - name: Vitest — тесты
-        run: pnpm test
-
-      - name: Сборка
-        run: pnpm build
+      - name: check.bat
+        run: .\check.bat

@@ -15,6 +15,9 @@ ALLOWED_HOSTS: Final = frozenset({"127.0.0.1", "localhost", "::1"})
 
 API_V1_PREFIX: Final = "/api/v1"
 
+# Через сколько секунд после старта открыть браузер (run.bat): сервер должен успеть запуститься.
+BROWSER_OPEN_DELAY_SECONDS: Final = 1.5
+
 # Префикс переменных окружения и имя файла с ними.
 ENV_PREFIX: Final = "PT_"
 ENV_FILE_NAME: Final = ".env"
