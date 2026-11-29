@@ -41,3 +41,21 @@ export type FeatureScope = Schemas["FeatureScope"];
 export type FeatureSource = Schemas["FeatureSource"];
 export type FeatureStateOut = Schemas["FeatureStateOut"];
 export type FeaturesResponse = Schemas["FeaturesResponse"];
+
+// --- Запросы ---
+export type QueryOut = Schemas["QueryOut"];
+export type QueryPage = Schemas["QueryPage"];
+export type QuerySort = Schemas["QuerySort"];
+export type QueriesAddIn = Schemas["QueriesAddIn"];
+export type QueriesAddResult = Schemas["QueriesAddResult"];
+export type QueryUpdateIn = Schemas["QueryUpdateIn"];
+export type BulkAction = Schemas["BulkAction"];
+export type BulkActionIn = Schemas["BulkActionIn"];
+export type BulkResult = Schemas["BulkResult"];
+export type GroupOut = Schemas["GroupOut"];
+export type TagCountOut = Schemas["TagCountOut"];
+export type PriorityOut = Schemas["PriorityOut"];
+export type RowIssue = Schemas["RowIssue"];
+
+// --- Проверки ---
+export type LatestPositionOut = Schemas["LatestPositionOut"];

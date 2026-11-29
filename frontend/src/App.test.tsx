@@ -40,9 +40,9 @@ describe("App", () => {
 
   it("показывает заглушку для раздела в разработке", () => {
     mockApi(API_OK);
-    renderWithProviders(<App />, "/queries");
+    renderWithProviders(<App />, "/pages");
 
-    expect(screen.getByText("Раздел «Запросы» в разработке")).toBeDefined();
+    expect(screen.getByText("Раздел «Страницы» в разработке")).toBeDefined();
   });
 
   it("показывает страницу «не найдено» для неизвестного адреса", () => {
