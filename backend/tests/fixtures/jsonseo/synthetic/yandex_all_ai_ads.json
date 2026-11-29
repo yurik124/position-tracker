@@ -1,0 +1,31 @@
+{
+  "pages": 1,
+  "exhausted": false,
+  "breakDomainHit": false,
+  "found": 4000000,
+  "found_human": "Нашлось 4 млн результатов",
+  "lr": 213,
+  "query": "купить ноутбук",
+  "rawQuery": "купить ноутбук",
+  "reqid": "1732900000000000-1",
+  "results": [
+    {"type": "ad", "slot": "premium", "label": "Реклама", "url": "https://ads-shop.example/", "domain": "ads-shop.example", "title": "Ноутбуки со скидкой"},
+    {"type": "ai", "name": "Нейро"},
+    {"type": "organic", "url": "https://market.example/catalog/notebooks/", "domain": "market.example", "title": "Ноутбуки — купить на Маркете", "passage": "Большой выбор ноутбуков.", "breadcrumbs": ["market.example", "Ноутбуки"]},
+    {"type": "block", "name": "wizard", "subtype": "images"},
+    {"type": "organic", "url": "https://www.my-site.example/notebooks/", "domain": "my-site.example", "title": "Ноутбуки в Москве", "passage": "Ноутбуки с доставкой.", "rating": 4.8},
+    {"type": "organic", "url": "https://shop.example/laptops", "domain": "shop.example", "title": "Ноутбуки", "passage": "Цены от 30 000 ₽."},
+    {"type": "organic", "url": "https://m.my-site.example/sale/", "domain": "m.my-site.example", "title": "Распродажа ноутбуков", "passage": "Скидки до 40%."}
+  ],
+  "aiAnswer": {
+    "markdown": "Ноутбук лучше выбирать по задачам.",
+    "sources": [
+      {"id": 1, "url": "https://www.my-site.example/notebooks/", "domain": "my-site.example", "title": "Ноутбуки в Москве", "description": "Каталог", "citations": [1, 3]},
+      {"id": 2, "url": "https://shop.example/laptops", "domain": "shop.example", "title": "Ноутбуки", "description": "Цены", "citations": [2]}
+    ],
+    "followUps": ["Какой ноутбук выбрать для работы?"]
+  },
+  "ads": [
+    {"slot": "premium", "page": 1, "domain": "ads-shop.example", "url": "https://ads-shop.example/", "displayUrl": "ads-shop.example", "title": "Ноутбуки со скидкой", "description": "Доставка за 1 день", "label": "Реклама", "format": "text", "price": null, "shop": null, "image": null, "sitelinks": [{"title": "Игровые", "url": "https://ads-shop.example/gaming"}]}
+  ]
+}

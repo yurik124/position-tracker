@@ -10,7 +10,7 @@ import logging
 import time
 from collections.abc import Awaitable, Callable, Mapping
 from types import TracebackType
-from typing import Any, Self
+from typing import Any, Protocol, Self
 
 import httpx2
 from pydantic import SecretStr
@@ -48,6 +48,20 @@ SleepFunc = Callable[[float], Awaitable[None]]
 # Коды, при которых запрос повторяется: лимит и временная недоступность.
 _RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504})
 _USER_AGENT = f"position-tracker/{__version__}"
+
+
+class JsonSeoRequester(Protocol):
+    """Тот, кто умеет выполнить метод API (транспорт или подмена в тестах)."""
+
+    async def request(
+        self,
+        path: str,
+        params: Mapping[str, ParamValue],
+        *,
+        read_timeout: float = JSONSEO_TIMEOUT_SECONDS,
+    ) -> dict[str, Any]:
+        """Выполняет метод API и возвращает JSON-ответ."""
+        ...
 
 
 class _RetryableError(Exception):

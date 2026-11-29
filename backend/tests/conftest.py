@@ -1,7 +1,9 @@
 """Общие фикстуры тестов: временная папка данных, миграции, клиент API."""
 
-from collections.abc import Iterator
+import json
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -29,3 +31,18 @@ def client(migrated_settings: Settings) -> Iterator[TestClient]:
     """Клиент API; при входе выполняется запуск приложения (lifespan)."""
     with TestClient(create_app(migrated_settings)) as test_client:
         yield test_client
+
+
+JSONSEO_FIXTURES_DIR = Path(__file__).parent / "fixtures" / "jsonseo"
+
+
+@pytest.fixture
+def jsonseo_fixture() -> Callable[..., dict[str, Any]]:
+    """Загрузчик JSON-фикстур jsonseo: ``jsonseo_fixture("balance", kind="synthetic")``."""
+
+    def load(name: str, kind: str = "synthetic") -> dict[str, Any]:
+        path = JSONSEO_FIXTURES_DIR / kind / f"{name}.json"
+        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        return data
+
+    return load

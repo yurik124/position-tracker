@@ -1,0 +1,17 @@
+{
+  "pages": 2,
+  "exhausted": true,
+  "exhausted_reason": "no_next_link",
+  "breakDomainHit": false,
+  "query": "купить ноутбук",
+  "rawQuery": "купить ноутбук",
+  "region": 1011969,
+  "url": "https://www.google.com/search?q=...",
+  "results": [
+    {"url": "https://market.example/", "domain": "market.example", "title": "Маркет", "passage": "Ноутбуки"},
+    {"url": "https://www.my-site.example/notebooks/", "domain": "my-site.example", "title": "Ноутбуки в Москве", "passage": "Доставка", "date": "2026-11-01"}
+  ],
+  "filter_description": null,
+  "removed_results": 0,
+  "removed_notices": []
+}
