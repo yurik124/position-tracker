@@ -19,7 +19,7 @@
 - В облачной сессии пакеты не ставятся → код проверяет CI (`.github/workflows/ci.yml`, Windows: `uv lock --check`, `setup.bat`, `check.bat`).
 - После каждого push дождаться прогона (`gh run list -R yurik124/position-tracker -L 1`, `gh run view <id> --log-failed`) и сообщить результат; при ошибке — предложить исправление `fix(...)`.
 - Тег и релиз создаёт `.github/workflows/release.yml` после зелёного CI, если версии из `backend/app/core/version.py` ещё нет в релизах. Номер версии меняется только в коммите конца этапа вместе с `RELEASE_NOTES.md`. Push тегов и создание релизов из облачной сессии недоступны.
-- Lock-файлы (`uv.lock`, `frontend/pnpm-lock.yaml`) после изменения зависимостей создаёт и коммитит пользователь.
+- Lock-файлы (`uv.lock`, `frontend/pnpm-lock.yaml`) обновляет CI (задание «Lock-файлы» в `ci.yml`): коммитит их в `main` и перезапускает CI. После push с новыми зависимостями — `git pull --rebase` перед следующим коммитом.
 - Файлы, которые библиотеки читают в кодировке системы (`alembic.ini`), — только ASCII.
 
 ## Git

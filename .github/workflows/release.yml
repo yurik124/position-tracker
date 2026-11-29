@@ -16,8 +16,11 @@ permissions:
 jobs:
   release:
     name: Тег и релиз
-    # Только успешный CI после push в main (не pull request).
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    # Только успешный CI после push в main или повторного запуска после обновления
+    # lock-файлов (не pull request).
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

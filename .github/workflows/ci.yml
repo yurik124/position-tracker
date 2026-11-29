@@ -1,6 +1,11 @@
 # Проверки при каждом push и pull request в main.
 # Всё выполняется на Windows (целевая ОС) теми же скриптами, что у пользователя:
 # setup.bat (установка и сборка) и check.bat (линтеры, типы, тесты).
+#
+# Перед проверками задание «Lock-файлы» обновляет uv.lock и frontend/pnpm-lock.yaml,
+# если изменились зависимости (в облачной сессии Claude нет доступа к реестрам пакетов).
+# Если lock-файлы изменились, задание коммитит их и запускает CI заново для нового
+# коммита (push от GITHUB_TOKEN сам CI не запускает), а проверки старого коммита пропускает.
 name: CI
 
 on:
@@ -11,16 +16,70 @@ on:
   workflow_dispatch:
 
 # Новый push отменяет незавершённый прогон той же ветки.
+# Ручной/повторный запуск — в своей группе, чтобы не отменять прогон, который его вызвал.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  lock:
+    name: Lock-файлы
+    # В pull request не коммитим — там только проверка uv lock --check в задании windows.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # коммит lock-файлов
+      actions: write # повторный запуск CI
+    outputs:
+      updated: ${{ steps.commit.outputs.updated }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Установка uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - name: Установка pnpm
+        run: npm install -g pnpm@12
+
+      - name: uv lock
+        run: uv lock
+
+      - name: pnpm-lock.yaml
+        run: pnpm --dir frontend install --lockfile-only --no-frozen-lockfile --ignore-scripts
+
+      - name: Коммит изменённых lock-файлов
+        id: commit
+        run: |
+          if git diff --quiet -- uv.lock frontend/pnpm-lock.yaml; then
+            echo "Lock-файлы актуальны"
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uv.lock frontend/pnpm-lock.yaml
+          git commit -m "chore(deps): обновление lock-файлов"
+          git push origin HEAD:main
+          gh workflow run ci.yml --ref main
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
   windows:
     name: Windows — setup.bat и check.bat
+    needs: lock
+    # Задание lock пропускается в pull request — тогда проверки всё равно нужны.
+    # Если lock-файлы обновлены, проверяется уже новый коммит (отдельный прогон).
+    if: ${{ !cancelled() && needs.lock.result != 'failure' && needs.lock.outputs.updated != 'true' }}
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
