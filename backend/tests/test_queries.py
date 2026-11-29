@@ -98,7 +98,7 @@ def _add(client: TestClient, project_id: int, texts: list[str], **extra: object)
     return result
 
 
-def _items(client: TestClient, project_id: int, **params: object) -> list[dict[str, Any]]:
+def _items(client: TestClient, project_id: int, **params: str | int | bool) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = client.get(
         f"{PROJECTS}/{project_id}/queries", params=params
     ).json()["items"]
