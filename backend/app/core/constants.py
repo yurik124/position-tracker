@@ -4,6 +4,7 @@
 поисковые системы и пороги задаются в интерфейсе и хранятся в БД.
 """
 
+from decimal import Decimal
 from typing import Final
 
 APP_NAME: Final = "Позиции"
@@ -50,3 +51,43 @@ LOG_FORMAT: Final = "%(asctime)s %(levelname)-8s %(name)s: %(message)s"
 
 # Часовой пояс для отображения дат в интерфейсе (в БД — UTC).
 DISPLAY_TIMEZONE: Final = "Europe/Moscow"
+
+# --- API jsonseo.ru (сверено с https://jsonseo.ru/docs, 29.11.2026) ---
+
+JSONSEO_BASE_URL: Final = "https://jsonseo.ru/api"
+
+# Цены jsonseo, ₽. Деньги — только Decimal.
+JSONSEO_PRICE_SERP_PAGE: Final = Decimal("0.01")  # страница выдачи /yandex, /google
+JSONSEO_PRICE_AI_ANSWER: Final = Decimal("0.01")  # ИИ-ответ, только если пришёл
+JSONSEO_PRICE_ADS_PAGE: Final = Decimal("0.002")  # страница, на которой есть реклама
+JSONSEO_PRICE_SUGGEST: Final = Decimal("0.01")  # /yandex/suggest, /google/suggest
+JSONSEO_PRICE_WORDSTAT: Final = Decimal("0.01")  # /wordstat, /frequency, /graph
+
+# Глубина выдачи: страниц на запрос (1 страница = 10 результатов, максимум топ-200).
+JSONSEO_MIN_PAGES: Final = 1
+JSONSEO_MAX_PAGES: Final = 20
+JSONSEO_RESULTS_PER_PAGE: Final = 10
+
+# Таймауты HTTP, секунды. С ai=1 ответ генерируется до минуты, документация советует ≥ 5 минут.
+JSONSEO_TIMEOUT_SECONDS: Final = 60.0
+JSONSEO_AI_TIMEOUT_SECONDS: Final = 300.0
+JSONSEO_CONNECT_TIMEOUT_SECONDS: Final = 15.0
+
+# Одновременных запросов к jsonseo по умолчанию (позже — из настроек в интерфейсе).
+JSONSEO_DEFAULT_CONCURRENCY: Final = 5
+
+# Повторы при 429 / 502 / 503 и сетевых сбоях.
+JSONSEO_MAX_ATTEMPTS: Final = 4  # первая попытка + 3 повтора
+JSONSEO_BACKOFF_INITIAL_SECONDS: Final = 1.0
+JSONSEO_BACKOFF_MAX_SECONDS: Final = 30.0
+JSONSEO_RETRY_AFTER_DEFAULT_SECONDS: Final = 5.0  # если 429 пришёл без Retry-After
+JSONSEO_RETRY_AFTER_MAX_SECONDS: Final = 120.0  # дольше не ждём — ошибка
+
+# Подсказки и регионы: ограничения API.
+JSONSEO_YANDEX_SUGGEST_MAX: Final = 50
+JSONSEO_GOOGLE_SUGGEST_MAX: Final = 15
+JSONSEO_REGIONS_MAX: Final = 30
+
+# Хранилище секретов (keyring — Диспетчер учётных данных Windows).
+KEYRING_SERVICE_NAME: Final = "position-tracker"
+SECRET_JSONSEO_API_KEY: Final = "jsonseo_api_key"
