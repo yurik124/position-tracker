@@ -1,0 +1,319 @@
+{
+  "request": {
+    "path": "/google",
+    "text": "купить ноутбук",
+    "device": "desktop",
+    "pages": 2,
+    "ai": true,
+    "ads": true,
+    "all": true,
+    "break_domain": null,
+    "zone": null,
+    "region": 1011969,
+    "uule": null,
+    "gl": null,
+    "hl": null
+  },
+  "response": {
+    "results": [
+      {
+        "type": "ai"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.technopark.ru/noutbuki/?srsltid=AY6E961vLmT_GjhykfZ2cpRVOE2_1hnw7EpRF3BdRTBPUMNi7IfTCkk4",
+        "domain": "www.technopark.ru",
+        "title": "Ноутбуки купить в Москве - выгодные цены в интернет-магазине ...",
+        "passage": "Купить ноутбук по выгодной цене в Москве: оригинальные товары с расширенной гарантией, доступна доставка по РФ и самовывоз из магазинов.",
+        "breadcrumbs": "www.technopark.ru › noutbuki",
+        "rating": {
+          "value": 4.9,
+          "max": 5,
+          "reviews": 2346
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+        "domain": "www.dns-shop.ru",
+        "title": "Ноутбуки купить в интернет-магазине ... - DNS",
+        "passage": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций. В каталоге можно ознакомиться с ценами, отзывами, ...",
+        "breadcrumbs": "www.dns-shop.ru › catalog › noutbuki",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 106295
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://probookrf.ru/collection/noutbuki/moskva",
+        "domain": "probookrf.ru",
+        "title": "Ноутбуки в Москве - ПРОБУК РФ",
+        "passage": "В каталоге представлены рабочие и игровые модели от известных производителей, среди которых HP, Dell, Acer, Apple, Lenovo, Xiaomi, Samsung, MSI и другие.",
+        "breadcrumbs": "probookrf.ru › collection › noutbuki › moskva"
+      },
+      {
+        "type": "organic",
+        "url": "https://pc-arena.ru/catalog/brendovye-tovary/noutbuki/",
+        "domain": "pc-arena.ru",
+        "title": "Ноутбуки в Москве: купить ноутбук недорого - каталог, цены",
+        "passage": "Купить ноутбук в Москве по выгодной цене в интернет магазине Pc-arena. Большой выбор товаров и акций. В каталоге можно ознакомиться с ценами, ...",
+        "breadcrumbs": "pc-arena.ru › ... › Ноутбуки, моноблоки и прочие › Ноутбуки в Москве"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.kns.ru/catalog/noutbuki/",
+        "domain": "www.kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены, характеристики ... - KNS",
+        "passage": "Купить ноутбук выгодно в KNS. Большой выбор ноутбуков и удобный подобор по параметрам, описаниям, фото, характеристикам. Акции и оптовые скидки на ноутбуки.",
+        "breadcrumbs": "www.kns.ru › catalog › noutbuki"
+      },
+      {
+        "type": "organic",
+        "url": "https://noutbukovaya.ru/laptop",
+        "domain": "noutbukovaya.ru",
+        "title": "Каталог - Ноутбуковая — магазин ноутбуков",
+        "passage": "Мы уже подобрали ноутбуки под разные задачи и бюджеты. Выберите, для чего он вам нужен, и сравните подходящие модели с актуальными ценами.",
+        "breadcrumbs": "noutbukovaya.ru › laptop"
+      },
+      {
+        "type": "organic",
+        "url": "https://video-shoper.ru/catalog/noutbuki.html?srsltid=AY6E9601pkwqQiExU9vwWSgK_zk7Cw-wKRvNrfuaFknQmf4osjdT3p0k",
+        "domain": "video-shoper.ru",
+        "title": "Ноутбуки - Video-shoper",
+        "passage": "",
+        "breadcrumbs": "video-shoper.ru › Каталог"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.ozon.ru/category/noutbuki-15692/",
+        "domain": "www.ozon.ru",
+        "title": "купить ноутбук на OZON по низкой цене",
+        "passage": "Ноутбуки – покупайте на OZON по выгодным ценам, быстрая и бесплатная доставка, оригинальные товары, гарантия, бонусы, рассрочка и кэшбэк, распродажи, ...",
+        "breadcrumbs": "www.ozon.ru › category › noutbuki-15692",
+        "rating": {
+          "value": 4.9,
+          "max": 5,
+          "reviews": 15669
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://www.citilink.ru/catalog/noutbuki/",
+        "domain": "www.citilink.ru",
+        "title": "купить ноутбук цены, отзывы, характеристики, продажа ...",
+        "passage": "Ноутбук игровой ASUS TUF Gaming 16 FX610JH-TU179, 16\", Intel Core i7 14650HX, 16ГБ DDR5, 512ГБ SSD, NVIDIA GeForce RTX 5050 - 8 ГБ, без ОС, черный.",
+        "breadcrumbs": "www.citilink.ru › catalog › noutbuki",
+        "facts": [
+          {
+            "value": "В наличии"
+          }
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://zoon.ru/msk/shops/type/magaziny_noutbukov/",
+        "domain": "zoon.ru",
+        "title": "Купить ноутбук в Москве - Zoon",
+        "passage": "Купить ноутбук рядом на карте: ⭐️ 1943 магазина на карте Москвы – отзывы посетителей, адреса, ☎️ телефоны и фото. Купить лэптоп в Москве: средняя ...",
+        "breadcrumbs": "zoon.ru › 🛒 Магазины",
+        "rating": {
+          "value": 3.4,
+          "max": 5,
+          "reviews": 22608
+        }
+      },
+      {
+        "type": "block",
+        "name": "related_searches"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.kns.ru/catalog/noutbuki/",
+        "domain": "www.kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены, характеристики ... - KNS",
+        "passage": "Купить ноутбук выгодно в KNS. Большой выбор ноутбуков и удобный подобор по параметрам, описаниям, фото, характеристикам. Акции и оптовые скидки на ноутбуки.",
+        "breadcrumbs": "www.kns.ru › catalog › noutbuki"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.mvideo.ru/noutbuki-planshety-kompyutery-8/noutbuki-118",
+        "domain": "www.mvideo.ru",
+        "title": "Ноутбуки купить - М.Видео",
+        "passage": "Купить ноутбуки по выгодной цене. ⭐ Широкий выбор ноутов, быстрая доставка , рассрочка, бонусы. Доступные цены на лэптопы в интернет-магазине М.Видео.",
+        "breadcrumbs": "www.mvideo.ru › Ноутбуки, планшеты, компьютеры",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 4174
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://2cent.ru/catalog/noutbuki-9454/?srsltid=AY6E962Rm4sNUWojHkwiOtz6atTCxF8lgnZ_VJ4T_qqHhx1Myk5y0nIs",
+        "domain": "2cent.ru",
+        "title": "Купить Ноутбуки в городе Москва по самым привлекательным ...",
+        "passage": "Купить Ноутбуки в городе Москва . Качественная техника, грамотные специалисты, широкий ассортимент товаров, доставка по всей России. Trade-in для всей ...",
+        "breadcrumbs": "2cent.ru › Ноутбуки и компьютеры"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.avito.ru/moskva/noutbuki",
+        "domain": "www.avito.ru",
+        "title": "Купить ноутбук по выгодной цене на Авито в Москве с доставкой",
+        "passage": "Ноутбуки на Авито купить по выгодной цене в Москве с доставкой. 66 574 объявления о продаже новых и б/у ноутбуков разных моделей с нужной диагональю для ...",
+        "breadcrumbs": "www.avito.ru › Главная › Электроника",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 4090
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://noutboom.ru/index.php?register=yes&backurl=%2Findex.php",
+        "domain": "noutboom.ru",
+        "title": "купить ноутбуки и нетбуки в Москве. Дешевые ... - NoutBOOM",
+        "passage": "Интернет-магазин Ноутбум предлагает вам купить ноутбук в Москве по самым выгодным ценам. На ваш выбор – широкий ассортимент продукции различных фирм- ...",
+        "breadcrumbs": "noutboom.ru › ..."
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dikotech.ru/collection/noutbuki",
+        "domain": "www.dikotech.ru",
+        "title": "Купить ноутбуки в Москве недорого в интернет ... - DIKO TECH",
+        "passage": "Купить Ноутбуки по выгодной цене в интернет-магазине DIKO TECH ⭐️ Гарантия, характеристики, отзывы ✔️ Бесплатный самовывоз Быстрая доставка по всей ...",
+        "breadcrumbs": "www.dikotech.ru › collection › noutbuki"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.holodilnik.ru/komputernaya_tehnika/notebook/",
+        "domain": "www.holodilnik.ru",
+        "title": "Ноутбуки – купить в Москве недорого, цены в интернет-магазине ...",
+        "passage": "Ноутбуки · Производитель. Acer (7). Apple (1). Asus (27) · Продавец. ООО «ХОЛОДИЛЬНИК.РУ» (66) · Тип. ноутбук (66) · Дисплей. IPS (64). OLED (1). WUXGA IPS (1).",
+        "breadcrumbs": "www.holodilnik.ru › Компьютерная техника",
+        "rating": {
+          "value": 4.9,
+          "max": 5,
+          "reviews": 616
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://hozyaingorbushki.ru/catalog/noutbuki/",
+        "domain": "hozyaingorbushki.ru",
+        "title": "Ноутбуки - купить в Москве с доставкой, большой выбор хороших ...",
+        "passage": "Ноутбуки - гарантия низкой цены. Продажа недорогих ноутбуков в Москве. Большой выбор. Новые модели ноутбуков. Доставка по Москве и в регионы.",
+        "breadcrumbs": "hozyaingorbushki.ru › Каталог"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.notik.ru/?srsltid=AY6E962CuLFjGOPM_dnQhSYLm4MQtUN2I9s2F-cK4GdAIhy7TEB8dPrD",
+        "domain": "www.notik.ru",
+        "title": "НОТИК. Купить ноутбуки, планшеты, смартфоны, моноблоки ...",
+        "passage": "Распродажа! Компьютерные аксессуары по лучшим ценам в рунете! 8 (495) 777-01-99 · НОТИК-рейтинг ноутбуков на основе ИИ · Ноутбуки · Моноблоки · Десктопы.",
+        "breadcrumbs": "www.notik.ru"
+      },
+      {
+        "type": "organic",
+        "url": "https://msk.blizko.ru/predl/computer/computer/notebook/noutbuki",
+        "domain": "msk.blizko.ru",
+        "title": "Ноутбуки, сравнить цены и купить в Москве - BLIZKO",
+        "passage": "Ноутбук HP ProBook 440 G10 14\", IPS, Intel Core i7 1355U 1.7ГГц, 10-ядерный, 16ГБ DDR4, 512ГБ SSD, Intel Iris Xe graphic ... 59 999 ₽/шт.",
+        "breadcrumbs": "msk.blizko.ru › Компьютеры › Ноутбуки и комплектующие › Ноутбуки"
+      }
+    ],
+    "region": "Москва",
+    "region_method": "Определено по IP-адресу",
+    "query": "купить ноутбук",
+    "rawQuery": "купить ноутбук",
+    "url": "http://www.google.com/search?q=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA&gl=ru&uule=w+CAIQICIUTW9zY293LE1vc2NvdyxSdXNzaWE",
+    "ads": [],
+    "pages": 2,
+    "exhausted": false,
+    "breakDomainHit": false,
+    "filter_description": "",
+    "removed_results": 0,
+    "removed_notices": [],
+    "aiAnswer": {
+      "markdown": "В Москве [Начало выделения] ноутбуки представлены в крупных сетевых магазинах и специализированных точках с самовывозом или доставкой [Конец выделения] . Выбор зависит от задач, бюджета и желаемой операционной системы. [```1```](https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/)[```3```](https://www.technopark.ru/noutbuki/)[```2```](https://store77.net/noutbuki_1/)[```6```](https://www.kns.ru/catalog/noutbuki/)[```8```](https://pc-arena.ru/catalog/brendovye-tovary/noutbuki/)[```4```](https://noutbukovaya.ru/laptop)\n\n## Где посмотреть и купить в Москве\n\n* **Крупные сети с пунктами выдачи и магазинами:** [Технопарк](https://www.technopark.ru/noutbuki/) (ассортимент от 55 380 ₽ до 359 890 ₽, модели на Windows, macOS и др.), DNS (большой каталог, рассрочка/кредит) и Ситилинк (есть игровые и офисные модели, акции). [```3```](https://www.technopark.ru/noutbuki/)[```1```](https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/)[```5```](https://www.citilink.ru/catalog/noutbuki-i-kompyutery/)\n* **Специализированные магазины и техника с гарантией:** Store77 (в наличии более 500 моделей, в том числе Apple и ASUS, возможен самовывоз в день заказа) и ПРОБУК.РФ (бюджетные решения, бизнес-модели и витринные образцы от 15 500 ₽). [```2```](https://store77.net/noutbuki_1/)[```7```](https://probookrf.ru/collection/noutbuki/moskva)\n\n## Популярные модели в актуальных подборках\n\n* **Apple MacBook Pro 14″ (2025, M5)**: отмечен в рейтинге XCOM-SHOP для работы и учёбы благодаря высокой производительности и автономности.\n* **Lenovo ThinkPad X1 Carbon Gen 13**: выделен XCOM-SHOP как лёгкое решение бизнес-класса для офисных и рабочих задач.\n* **ASUS ROG Strix G18 (G814PM-S8117)**: представлен в каталоге Ситилинк (экран 18\", процессор AMD Ryzen 9, 16 ГБ DDR5, 512 ГБ SSD, графика NVIDIA GeForce RTX 5060) для игр и тяжёлых задач. [```5```](https://www.citilink.ru/catalog/noutbuki-i-kompyutery/)[```9```](https://www.xcom-shop.ru/news/reyting-noutbukov-dlya-raboty-i-ucheby-2026/?srsltid=AY6E962RHRoDzCK87w7Oy-Y949Rx0vfq0U8567mvNxD2Oxef9veT_jNb)\n\nЧтобы подобрать конкретную модель, уточните:\n\n* **Для каких задач** нужен ноутбук (учёба и офис, графика/монтаж, игры, программирование)\n* **Какой бюджет** и **размер экрана** вам комфортнее\n* **Предпочтения по ОС** (Windows, macOS или без ОС)",
+      "sources": [
+        {
+          "id": 1,
+          "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+          "domain": "dns-shop.ru",
+          "title": "Ноутбуки купить в интернет-магазине ... - DNS",
+          "description": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций. В каталоге можно ознакомиться с це...",
+          "citations": 2
+        },
+        {
+          "id": 2,
+          "url": "https://store77.net/noutbuki_1/",
+          "domain": "store77.net",
+          "title": "Купить Ноутбуки в Москве. Цена, отзывы, доставка | Store77",
+          "description": "Store77 (Москва): Ноутбуки (518 в наличии, 318 в кредит); бренды Apple, ASUS, Honor, Huawei, MSI; ОС DOS, macOS, Windows 11 Home/P...",
+          "citations": 2
+        },
+        {
+          "id": 3,
+          "url": "https://www.technopark.ru/noutbuki/",
+          "domain": "technopark.ru",
+          "title": "Ноутбуки купить в Москве - выгодные цены в интернет-магазине Технопарк",
+          "description": "Каталог ноутбуков в Технопарке: модели MSI, ASUS, Apple, Acer, Samsung, Huawei, Qualcomm/Infinix, Lenovo, Colorful. Конфигурации: ...",
+          "citations": 2
+        },
+        {
+          "id": 4,
+          "url": "https://noutbukovaya.ru/laptop",
+          "domain": "noutbukovaya.ru",
+          "title": "Купить ноутбук в Москве - цены на ноутбуки в интернет магазине",
+          "description": "Каталог ноутбуков в Москве: новые Windows-модели для работы, учёбы, игр, программирования, дизайна, 3D-моделирования, видеомонтажа...",
+          "citations": 1
+        },
+        {
+          "id": 5,
+          "url": "https://www.citilink.ru/catalog/noutbuki-i-kompyutery/",
+          "domain": "citilink.ru",
+          "title": "Ноутбуки, ПК и мониторы - Ситилинк",
+          "description": "Ноутбук игровой ASUS TUF Gaming A18 FA808UH-S8052, 18\", AMD Ryzen 7 260, 16ГБ DDR5, 512ГБ SSD, NVIDIA GeForce RTX 5050 - 8 ГБ, без...",
+          "citations": 2
+        },
+        {
+          "id": 6,
+          "url": "https://www.kns.ru/catalog/noutbuki/",
+          "domain": "kns.ru",
+          "title": "Ноутбуки - купить ноутбук в Москве, цены, характеристики, отзывы в интернет-магазине КНС",
+          "description": "Ноутбуки в KNS: 1995 товаров в наличии в Москве; цены от 33 283 руб. до 714 298 руб. (клубные цены, предзаказ/под заказ). Модели: ...",
+          "citations": 1
+        },
+        {
+          "id": 7,
+          "url": "https://probookrf.ru/collection/noutbuki/moskva",
+          "domain": "probookrf.ru",
+          "title": "Ноутбуки с гарантией купить в Москве недорого с доставкой в магазине ПРОБУК.РФ",
+          "description": "ПРОБУК.РФ: продажа ноутбуков с гарантией и доставкой по Москве и всей России. Виды техники: ультрабуки для бизнеса, защищенные ноу...",
+          "citations": 1
+        },
+        {
+          "id": 8,
+          "url": "https://pc-arena.ru/catalog/brendovye-tovary/noutbuki/",
+          "domain": "pc-arena.ru",
+          "title": "Ноутбуки в Москве: купить ноутбук недорого - каталог, цены",
+          "description": "Каталог ноутбуков PC-Arena в Москве: модели от 58 150 до 496 200 руб., экраны 13.3–18\" (IPS, OLED, 60–240 Гц), процессоры Intel Co...",
+          "citations": 1
+        },
+        {
+          "id": 9,
+          "url": "https://www.xcom-shop.ru/news/reyting-noutbukov-dlya-raboty-i-ucheby-2026/?srsltid=AY6E962RHRoDzCK87w7Oy-Y949Rx0vfq0U8567mvNxD2Oxef9veT_jNb",
+          "domain": "xcom-shop.ru",
+          "title": "Рейтинг ноутбуков для работы и учебы-2026 - XCOM-SHOP",
+          "description": "Рейтинг топ-5 лучших ноутбуков для работы 2026 * Apple MacBook Pro 14″ 2025 на M5. ... * Lenovo ThinkPad X1 Carbon Gen 13. ... * H...",
+          "citations": 1
+        }
+      ],
+      "followUps": []
+    },
+    "time": 10717
+  }
+}

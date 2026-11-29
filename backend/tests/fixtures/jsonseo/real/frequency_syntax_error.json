@@ -1,0 +1,19 @@
+{
+  "request": {
+    "path": "/wordstat/frequency",
+    "text": "купить [ноутбук",
+    "kind": "base",
+    "region": null,
+    "device": null
+  },
+  "response": {
+    "results": {
+      "totalValue": 0
+    },
+    "device": "desktop,phone,tablet",
+    "region": "all",
+    "text": "купить [ноутбук",
+    "error": "Вордстат не принял фразу: ошибка в синтаксисе операторов. Запрос оплачен.",
+    "time": 161
+  }
+}

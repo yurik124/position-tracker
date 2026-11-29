@@ -1,0 +1,288 @@
+{
+  "request": {
+    "path": "/yandex",
+    "text": "купить ноутбук",
+    "device": "desktop",
+    "pages": 3,
+    "ai": false,
+    "ads": false,
+    "all": true,
+    "break_domain": "dns-shop.ru",
+    "zone": null,
+    "region": 213
+  },
+  "response": {
+    "results": [
+      {
+        "type": "block",
+        "name": "ecommerce_constr",
+        "subtype": "products_tiles"
+      },
+      {
+        "type": "ad",
+        "slot": 1,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "ad",
+        "slot": 2,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.mvideo.ru/noutbuki-planshety-komputery-8/noutbuki-118/f/collection_top=s-os-windows",
+        "domain": "www.mvideo.ru",
+        "title": "Ноутбуки с ОС Windows купить по низкой цене...",
+        "passage": "Отличные цены на Ноутбуки с ОС Windows в интернет-магазине М.Видео Широкий выбор, описание и характеристики, отзывы с фото от...",
+        "breadcrumbs": "mvideo.ru›noutbuki-planshety-komputery-8/noutbuki…",
+        "rating": {
+          "value": 3.7,
+          "max": 5,
+          "reviews": 104000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ 5Post и др."
+          },
+          {
+            "value": "Экспресс"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.kns.ru/catalog/noutbuki/",
+        "domain": "www.kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены...",
+        "passage": "Если вы хотите купить ноутбук, подумайте о сценариях использования: работа в офисе, обучение, монтаж видео, игры или мобильная работа...",
+        "breadcrumbs": "kns.ru›catalog/noutbuki/",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 619,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ Почты РФ и др."
+          },
+          {
+            "value": "Курьер Почты РФ и др."
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://market.yandex.ru/category/noutbuki",
+        "domain": "market.yandex.ru",
+        "title": "Ноутбуки - купить по низкой цене на Яндекс Маркете",
+        "passage": "Ноутбуки — купить на Яндекс Маркете по выгодным ценам. В каталоге с реальными отзывами покупателей. Быстрая доставка по клику...",
+        "breadcrumbs": "market.yandex.ru›category/noutbuki",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 211000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 3,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "block",
+        "name": "products_additional_constr",
+        "subtype": "products_additional_offers_unisearch_center_incut"
+      },
+      {
+        "type": "ad",
+        "slot": 4,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.notik.ru/index/notebooks.htm",
+        "domain": "www.notik.ru",
+        "title": "Ноутбуки: купить ноутбук в Москве, России, лучшие...",
+        "passage": "Можно купить ноутбук на самых выгодных условиях.",
+        "breadcrumbs": "notik.ru›index/notebooks.htm",
+        "rating": {
+          "value": 5,
+          "max": 5,
+          "reviews": 512,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "ПВЗ СДЭК"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.regard.ru/catalog/1127/noutbuki",
+        "domain": "www.regard.ru",
+        "title": "Ноутбуки: купить по выгодной цене в интернет магазине...",
+        "passage": "Купить ноутбуки в интернет магазине Регард Москва. Каталог товаров с подробными характеристиками, фотографиями и отзывами покупателей.",
+        "breadcrumbs": "regard.ru›Компьютеры и ноутбуки›Ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 3400,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ СДЭК и др."
+          },
+          {
+            "value": "Курьер СДЭК и др."
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.citilink.ru/catalog/noutbuki--v-rassrochku-3/",
+        "domain": "www.citilink.ru",
+        "title": "Ноутбуки купить в рассрочку - Ситилинк | Каталог товаров",
+        "passage": "Купить Ноутбуки в рассрочку в интернет-магазине Ситилинк. Акции, скидки, низкие цены на Ноутбуки с доставкой в Ваш город.",
+        "breadcrumbs": "citilink.ru›catalog/noutbuki--v-rassrochku-3/",
+        "rating": {
+          "value": 4.4,
+          "max": 5,
+          "reviews": 52700,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+        "domain": "www.dns-shop.ru",
+        "title": "Ноутбуки купить в интернет-магазине DNS. Ноутбуки...",
+        "passage": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций.",
+        "breadcrumbs": "dns-shop.ru›catalog/17a892f816404e77/noutbuki/",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 220000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.ozon.ru/category/igrovye-noutbuki-15821/",
+        "domain": "www.ozon.ru",
+        "title": "Игровые ноутбуки – купить геймерский ноутбук для игр...",
+        "passage": "Игровые ноутбуки – покупайте на OZON по выгодным ценам, быстрая и бесплатная доставка, оригинальные товары, гарантия, бонусы, рассрочка и кэшбэк...",
+        "breadcrumbs": "ozon.ru›Электроника›Ноутбуки, планшеты и электронные книги",
+        "rating": {
+          "value": 4.3,
+          "max": 5,
+          "reviews": 423000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 5,
+        "label": "Промо"
+      }
+    ],
+    "pages": 1,
+    "exhausted": false,
+    "breakDomainHit": true,
+    "found": 10000000,
+    "found_human": "нашлось 10 млн результатов",
+    "reqid": "1625a9221e2540fb8732137f12396419",
+    "query": "купить ноутбук",
+    "rawQuery": "купить ноутбук",
+    "lr": 213,
+    "url": "https://ya.ru/search/?l10n=ru&lr=213&text=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA",
+    "time": 943
+  }
+}

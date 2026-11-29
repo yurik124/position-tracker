@@ -1,0 +1,141 @@
+{
+  "request": {
+    "path": "/google",
+    "text": "купить ноутбук",
+    "device": "mobile",
+    "pages": 1,
+    "ai": false,
+    "ads": false,
+    "all": true,
+    "break_domain": null,
+    "zone": null,
+    "region": 1011969,
+    "uule": null,
+    "gl": null,
+    "hl": null
+  },
+  "response": {
+    "results": [
+      {
+        "type": "organic",
+        "url": "https://www.technopark.ru/noutbuki/?srsltid=AY6E960_1RN1d14fYg-QDWtBMqXPDbpBFw7QR4P9kEsPnteYToB0p7dJ",
+        "domain": "www.technopark.ru",
+        "title": "Ноутбуки купить в Москве - Технопарк",
+        "passage": "Купить ноутбук по выгодной цене в Москве: оригинальные товары с расширенной гарантией, доступна доставка по РФ и самовывоз из магазинов.",
+        "breadcrumbs": "www.technopark.ru › noutbuki",
+        "rating": {
+          "value": 4.9,
+          "max": 5,
+          "reviews": 2346
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://probookrf.ru/collection/noutbuki/moskva",
+        "domain": "probookrf.ru",
+        "title": "Ноутбуки в Москве - ПРОБУК РФ",
+        "passage": "В каталоге представлены рабочие и игровые модели от известных производителей, среди которых HP, Dell, Acer, Apple, Lenovo, Xiaomi, Samsung, MSI и другие.",
+        "breadcrumbs": "probookrf.ru › noutbuki › moskva"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+        "domain": "www.dns-shop.ru",
+        "title": "Ноутбуки купить в интернет-магазине ... - DNS",
+        "passage": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций. В каталоге можно ознакомиться с ценами, отзывами, ...",
+        "breadcrumbs": "www.dns-shop.ru › catalog › noutbuki",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 106295
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://pc-arena.ru/catalog/brendovye-tovary/noutbuki/",
+        "domain": "pc-arena.ru",
+        "title": "Ноутбуки в Москве: купить ноутбук недорого - каталог, цены - PC Arena",
+        "passage": "Купить ноутбук в Москве по выгодной цене в интернет магазине Pc-arena. Большой выбор товаров и акций. В каталоге можно ознакомиться с ценами, ...",
+        "breadcrumbs": "pc-arena.ru › ... › Ноутбуки в Москве"
+      },
+      {
+        "type": "organic",
+        "url": "https://note-lab.ru/",
+        "domain": "note-lab.ru",
+        "title": "Купить б/у ноутбук в интернет-магазине в Москве недорого",
+        "passage": "Б/у ноутбуки в Москве: в наличии 321 модель. Проверенные модели с гарантией и тест-драйвом 3 дня. Подбор под задачи и бюджет, доставка по России.",
+        "breadcrumbs": "note-lab.ru"
+      },
+      {
+        "type": "block",
+        "name": "places"
+      },
+      {
+        "type": "organic",
+        "url": "https://noutbukovaya.ru/laptop",
+        "domain": "noutbukovaya.ru",
+        "title": "Каталог - Ноутбуковая — магазин ноутбуков",
+        "passage": "Мы уже подобрали ноутбуки под разные задачи и бюджеты. Выберите, для чего он вам нужен, и сравните подходящие модели с актуальными ценами.",
+        "breadcrumbs": "noutbukovaya.ru › laptop"
+      },
+      {
+        "type": "organic",
+        "url": "https://video-shoper.ru/catalog/noutbuki.html?srsltid=AY6E961vj9vmy36fOP0XWVMlLSQjxE1flfZVwkxuARLkn7F9s6CwvRxR",
+        "domain": "video-shoper.ru",
+        "title": "Ноутбуки - Video-shoper",
+        "passage": "",
+        "breadcrumbs": "video-shoper.ru › Каталог"
+      },
+      {
+        "type": "organic",
+        "url": "https://zoon.ru/msk/shops/type/magaziny_noutbukov/",
+        "domain": "zoon.ru",
+        "title": "Купить ноутбук в Москве - Zoon",
+        "passage": "Купить ноутбук рядом на карте: ⭐️ 1943 магазина на карте Москвы – отзывы посетителей, адреса, ☎️ телефоны и фото. Купить лэптоп в Москве: средняя ...",
+        "breadcrumbs": "zoon.ru › 🛒 Магазины",
+        "rating": {
+          "value": 3.4,
+          "max": 5,
+          "reviews": 22608
+        }
+      },
+      {
+        "type": "organic",
+        "url": "https://www.citilink.ru/catalog/noutbuki/",
+        "domain": "www.citilink.ru",
+        "title": "купить ноутбук цены, отзывы, характеристики, продажа ...",
+        "passage": "Ноутбук игровой ASUS TUF Gaming 16 FX610JH-TU179, 16\", Intel Core i7 14650HX, 16ГБ DDR5, 512ГБ SSD, NVIDIA GeForce RTX 5050 - 8 ГБ, без ОС, черный.",
+        "breadcrumbs": "www.citilink.ru › catalog › noutbuki",
+        "facts": [
+          {
+            "value": "В наличии"
+          }
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.kns.ru/catalog/noutbuki/",
+        "domain": "www.kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены, характеристики, отзывы в ...",
+        "passage": "Купить ноутбук выгодно в KNS. Большой выбор ноутбуков и удобный подобор по параметрам, описаниям, фото, характеристикам. Акции и оптовые скидки на ноутбуки.",
+        "breadcrumbs": "www.kns.ru › catalog › noutbuki"
+      },
+      {
+        "type": "block",
+        "name": "related_searches"
+      }
+    ],
+    "region": "Москва",
+    "region_method": "Определено по IP-адресу",
+    "query": "купить ноутбук",
+    "rawQuery": "купить ноутбук",
+    "url": "http://www.google.com/search?q=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA&gl=ru&uule=w+CAIQICIUTW9zY293LE1vc2NvdyxSdXNzaWE",
+    "time": 4242,
+    "pages": 1,
+    "exhausted": false,
+    "breakDomainHit": false,
+    "filter_description": "",
+    "removed_results": 0,
+    "removed_notices": []
+  }
+}

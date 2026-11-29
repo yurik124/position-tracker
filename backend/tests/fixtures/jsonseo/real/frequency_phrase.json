@@ -1,0 +1,18 @@
+{
+  "request": {
+    "path": "/wordstat/frequency",
+    "text": "\"купить ноутбук\"",
+    "kind": "phrase",
+    "region": "213",
+    "device": null
+  },
+  "response": {
+    "results": {
+      "totalValue": 7780
+    },
+    "device": "desktop,phone,tablet",
+    "region": "213",
+    "text": "\"купить ноутбук\"",
+    "time": 211
+  }
+}

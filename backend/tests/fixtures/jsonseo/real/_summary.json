@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-11-29T19:48:47+00:00",
+  "notes": [
+    "ai=1 с pages=2 НЕ работает — нужен отдельный запрос 1-й страницы."
+  ],
+  "errors": {
+    "yandex_desktop_p2_ai_ads": "None: jsonseo /yandex: неожиданный формат ответа (8 ошибок)",
+    "yandex_desktop_p1_ai": "None: jsonseo /yandex: неожиданный формат ответа (3 ошибок)",
+    "yandex_mobile_p1": "None: jsonseo /yandex: неожиданный формат ответа (6 ошибок)",
+    "yandex_break_domain": "None: jsonseo /yandex: неожиданный формат ответа (5 ошибок)",
+    "error_422_pages": "422: jsonseo отклонил параметры: Параметр pages должен быть числом от 1 до 20."
+  },
+  "spent": "0.17"
+}

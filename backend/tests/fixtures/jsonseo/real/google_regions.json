@@ -1,0 +1,35 @@
+{
+  "request": {
+    "path": "/google/regions",
+    "name": "Москва",
+    "lang": "ru"
+  },
+  "response": {
+    "name": "Москва",
+    "lang": "ru",
+    "regions": [
+      {
+        "id": 20950,
+        "name": "Москва",
+        "subname": "Россия",
+        "type": "region",
+        "type_name": "регион",
+        "canonical_name": "Moscow,Russia",
+        "uule": "w+CAIQICINTW9zY293LFJ1c3NpYQ",
+        "lat": "55.5464948",
+        "lon": "37.2926267"
+      },
+      {
+        "id": 1011969,
+        "name": "Москва",
+        "subname": "Москва, Россия",
+        "type": "city",
+        "type_name": "город",
+        "canonical_name": "Moscow,Moscow,Russia",
+        "uule": "w+CAIQICIUTW9zY293LE1vc2NvdyxSdXNzaWE",
+        "lat": "55.7568721",
+        "lon": "37.6150527"
+      }
+    ]
+  }
+}

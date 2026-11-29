@@ -1,0 +1,336 @@
+{
+  "request": {
+    "path": "/yandex",
+    "text": "купить ноутбук",
+    "device": "desktop",
+    "pages": 1,
+    "ai": true,
+    "ads": false,
+    "all": true,
+    "break_domain": null,
+    "zone": null,
+    "region": 213
+  },
+  "response": {
+    "results": [
+      {
+        "type": "ad",
+        "slot": 1,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "block",
+        "name": "ecommerce_constr",
+        "subtype": "products_tiles"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.mvideo.ru/noutbuki-planshety-kompyutery-8/noutbuki-118",
+        "domain": "www.mvideo.ru",
+        "title": "Ноутбуки купить — низкие цены на ноуты (лэптопы)...",
+        "passage": "Купить ноутбуки по выгодной цене. Широкий выбор ноутов, быстрая доставка, рассрочка, бонусы.",
+        "breadcrumbs": "mvideo.ru›noutbuki-planshety-kompyutery-8/…",
+        "rating": {
+          "value": 3.7,
+          "max": 5,
+          "reviews": 104000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ 5Post и др."
+          },
+          {
+            "value": "Экспресс"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.ozon.ru/category/igrovye-noutbuki-15821/",
+        "domain": "www.ozon.ru",
+        "title": "Игровые ноутбуки – купить геймерский ноутбук для игр...",
+        "passage": "Игровые ноутбуки – покупайте на OZON по выгодным ценам, быстрая и бесплатная доставка, оригинальные товары, гарантия, бонусы, рассрочка и кэшбэк...",
+        "breadcrumbs": "ozon.ru›Электроника›Ноутбуки, планшеты и электронные книги",
+        "rating": {
+          "value": 4.3,
+          "max": 5,
+          "reviews": 423000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+        "domain": "www.dns-shop.ru",
+        "title": "Ноутбуки купить в интернет-магазине DNS. Ноутбуки...",
+        "passage": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций.",
+        "breadcrumbs": "dns-shop.ru›catalog/17a892f816404e77/noutbuki/",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 220000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.notik.ru/",
+        "domain": "www.notik.ru",
+        "title": "НОТИК. Купить ноутбуки, планшеты, смартфоны...",
+        "passage": "Большой выбор ноутбуков, планшетов, моноблоков, смартфонов в наличии.",
+        "breadcrumbs": "notik.ru",
+        "rating": {
+          "value": 5,
+          "max": 5,
+          "reviews": 512,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "ПВЗ СДЭК"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.citilink.ru/catalog/noutbuki--v-rassrochku-3/",
+        "domain": "www.citilink.ru",
+        "title": "Ноутбуки купить в рассрочку - Ситилинк | Каталог товаров",
+        "passage": "Купить Ноутбуки в рассрочку в интернет-магазине Ситилинк. Акции, скидки, низкие цены на Ноутбуки с доставкой в Ваш город.",
+        "breadcrumbs": "citilink.ru›catalog/noutbuki--v-rassrochku-3/",
+        "rating": {
+          "value": 4.4,
+          "max": 5,
+          "reviews": 52700,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://market.yandex.ru/category/noutbuki",
+        "domain": "market.yandex.ru",
+        "title": "Ноутбуки - купить по низкой цене на Яндекс Маркете",
+        "passage": "Ноутбуки — купить на Яндекс Маркете по выгодным ценам. В каталоге с реальными отзывами покупателей. Быстрая доставка по клику...",
+        "breadcrumbs": "market.yandex.ru›category/noutbuki",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 211000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "block",
+        "name": "products_additional_constr",
+        "subtype": "products_additional_offers_unisearch_center_incut"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.kns.ru/catalog/noutbuki/",
+        "domain": "www.kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены...",
+        "passage": "Если вы хотите купить ноутбук, подумайте о сценариях использования: работа в офисе, обучение, монтаж видео, игры или мобильная работа...",
+        "breadcrumbs": "kns.ru›catalog/noutbuki/",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 619,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ Почты РФ и др."
+          },
+          {
+            "value": "Курьер Почты РФ и др."
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 2,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.regard.ru/catalog/1127/noutbuki",
+        "domain": "www.regard.ru",
+        "title": "Ноутбуки: купить по выгодной цене в интернет магазине...",
+        "passage": "Купить ноутбуки в интернет магазине Регард Москва. Каталог товаров с подробными характеристиками, фотографиями и отзывами покупателей.",
+        "breadcrumbs": "regard.ru›Компьютеры и ноутбуки›Ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 3400,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ СДЭК и др."
+          },
+          {
+            "value": "Курьер СДЭК и др."
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.technopark.ru/noutbuki/filt_special_offer-has_credit/",
+        "domain": "www.technopark.ru",
+        "title": "Ноутбуки в кредит купить в Москве - цены...",
+        "passage": "Купить ноутбуки в кредит с доставкой по РФ от 0 руб: оригинальная техника с расширенной гарантией по актуальным ценам, удобное расположение...",
+        "breadcrumbs": "technopark.ru›noutbuki/filt_special_offer-has_…",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 5600,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Экспресс"
+          },
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.onlinetrade.ru/catalogue/noutbuki-c9/",
+        "domain": "www.onlinetrade.ru",
+        "title": "Ноутбуки — купить по низкой цене в интернет-магазине...",
+        "passage": "В каталоге Ноутбуки представлены цены, отзывы, описания и фотографии товаров. Можно купить за наличные или по безналу на Юр. лицо.",
+        "breadcrumbs": "onlinetrade.ru›Компьютеры и периферия›Компьютеры и ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 31600,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 3,
+        "label": "Промо"
+      }
+    ],
+    "pages": 1,
+    "exhausted": false,
+    "breakDomainHit": false,
+    "found": 5000,
+    "found_human": "нашлось 5 тыс. результатов",
+    "reqid": "c69b1c69364c4e8593a3c18f81fede66",
+    "query": "купить ноутбук",
+    "rawQuery": "купить ноутбук",
+    "lr": 213,
+    "url": "https://ya.ru/search/?l10n=ru&lr=213&text=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA",
+    "time": 875
+  }
+}

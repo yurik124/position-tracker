@@ -1,0 +1,690 @@
+{
+  "request": {
+    "path": "/yandex",
+    "text": "купить ноутбук",
+    "device": "desktop",
+    "pages": 2,
+    "ai": true,
+    "ads": true,
+    "all": true,
+    "break_domain": null,
+    "zone": null,
+    "region": 213
+  },
+  "response": {
+    "results": [
+      {
+        "type": "block",
+        "name": "ecommerce_constr",
+        "subtype": "products_tiles"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.mvideo.ru/tags/noutbuki-dlya-raboty",
+        "domain": "www.mvideo.ru",
+        "title": "Ноутбуки для работы купить по низкой цене в М.Видео",
+        "passage": "Отличные цены на Ноутбуки для работы в М.Видео Широкий выбор, описание и характеристики, отзывы с фото от реальных покупателей...",
+        "breadcrumbs": "mvideo.ru›tags/noutbuki-dlya-raboty",
+        "rating": {
+          "value": 3.7,
+          "max": 5,
+          "reviews": 104000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ 5Post и др."
+          },
+          {
+            "value": "Экспресс"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.notik.ru/",
+        "domain": "www.notik.ru",
+        "title": "НОТИК. Купить ноутбуки, планшеты, смартфоны...",
+        "passage": "Большой выбор ноутбуков, планшетов, моноблоков, смартфонов в наличии.",
+        "breadcrumbs": "notik.ru",
+        "rating": {
+          "value": 5,
+          "max": 5,
+          "reviews": 512,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "ПВЗ СДЭК"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dns-shop.ru/catalog/17a892f816404e77/noutbuki/",
+        "domain": "www.dns-shop.ru",
+        "title": "Ноутбуки купить в интернет-магазине DNS. Ноутбуки...",
+        "passage": "Купить Ноутбуки по самым выгодным ценам в интернет-магазине DNS. Широкий выбор товаров и акций.",
+        "breadcrumbs": "dns-shop.ru›catalog/17a892f816404e77/noutbuki/",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 220000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 1,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "ad",
+        "slot": 2,
+        "label": "ArrowTop"
+      },
+      {
+        "type": "organic",
+        "url": "https://market.yandex.ru/category/noutbuki",
+        "domain": "market.yandex.ru",
+        "title": "Ноутбуки - купить по низкой цене на Яндекс Маркете",
+        "passage": "Ноутбуки — купить на Яндекс Маркете по выгодным ценам. В каталоге с реальными отзывами покупателей. Быстрая доставка по клику...",
+        "breadcrumbs": "market.yandex.ru›category/noutbuki",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 211000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "block",
+        "name": "products_additional_constr",
+        "subtype": "products_additional_offers_unisearch_center_incut"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.cifrus.ru/catalog/23",
+        "domain": "www.cifrus.ru",
+        "title": "Ноутбуки - каталог с ценами и фото - купить ноутбук...",
+        "passage": "Купить ноутбук в кредит в интернет-магазине Цифрус с оперативной доставкой по Москве и России.",
+        "breadcrumbs": "cifrus.ru›catalog/23",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 2500,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.ozon.ru/category/noutbuki-so-skidkoy/",
+        "domain": "www.ozon.ru",
+        "title": "Ноутбуки купить на OZON по низкой цене",
+        "passage": "Ноутбуки – покупайте на OZON по выгодным ценам! Быстрая и бесплатная доставка. Оригинальные товары, гарантия, бонусы, рассрочка и кэшбэк.",
+        "breadcrumbs": "ozon.ru›Ноутбуки, планшеты и электронные книги›Ноутбуки",
+        "rating": {
+          "value": 4.3,
+          "max": 5,
+          "reviews": 423000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.citilink.ru/catalog/noutbuki--work/",
+        "domain": "www.citilink.ru",
+        "title": "Ноутбуки для работы, купить надежный рабочий...",
+        "passage": "8 Гб ОЗУ. 8 ядерные ноутбуки. ... Хиты продаж5. Высокий рейтинг. Товары со скидкой.",
+        "breadcrumbs": "citilink.ru›catalog/noutbuki--work/",
+        "rating": {
+          "value": 4.4,
+          "max": 5,
+          "reviews": 52700,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://flashcom.ru/market/noutbuki/",
+        "domain": "flashcom.ru",
+        "title": "Ноутбуки - заказать и купить в интернет-магазине Flash...",
+        "passage": "Ноутбуки - купить с гарантией в интернет-магазине Flash Computers. Фотографии и характеристики товаров. Подбор по параметрам фильтра.",
+        "breadcrumbs": "flashcom.ru›market/noutbuki/",
+        "rating": {
+          "value": 4.9,
+          "max": 5,
+          "reviews": 813,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.regard.ru/catalog/1127/noutbuki",
+        "domain": "www.regard.ru",
+        "title": "Ноутбуки: купить по выгодной цене в интернет магазине...",
+        "passage": "Купить ноутбуки в интернет магазине Регард Москва. Каталог товаров с подробными характеристиками, фотографиями и отзывами покупателей.",
+        "breadcrumbs": "regard.ru›Компьютеры и ноутбуки›Ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 3400,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ СДЭК и др."
+          },
+          {
+            "value": "Курьер СДЭК и др."
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.wildberries.ru/catalog/tags/kupitb-nout",
+        "domain": "www.wildberries.ru",
+        "title": "Купить ноут - Купить в интернет магазине WildBerries.ru",
+        "passage": "Купить ноут - Большой выбор в интернет-магазине WildBerries.ru. Бесплатная доставка и постоянные скидки!",
+        "breadcrumbs": "wildberries.ru›Электроника",
+        "rating": {
+          "value": 4.1,
+          "max": 5,
+          "reviews": 459000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 3,
+        "label": "Промо"
+      },
+      {
+        "type": "organic",
+        "url": "https://www.regard.ru/catalog/1127/noutbuki",
+        "domain": "www.regard.ru",
+        "title": "Ноутбуки: купить по выгодной цене в интернет магазине...",
+        "passage": "Купить ноутбуки в интернет магазине Регард Москва. Каталог товаров с подробными характеристиками, фотографиями и отзывами покупателей.",
+        "breadcrumbs": "regard.ru›Компьютеры и ноутбуки›Ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 3400,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ СДЭК и др."
+          },
+          {
+            "value": "Курьер СДЭК и др."
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.wildberries.ru/catalog/tags/kupitb-nout",
+        "domain": "www.wildberries.ru",
+        "title": "Купить ноут - Купить в интернет магазине WildBerries.ru",
+        "passage": "Купить ноут - Большой выбор в интернет-магазине WildBerries.ru. Бесплатная доставка и постоянные скидки!",
+        "breadcrumbs": "wildberries.ru›Электроника",
+        "rating": {
+          "value": 4.1,
+          "max": 5,
+          "reviews": 459000,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.xcom-shop.ru/catalog/kompyutery_i_noytbyki/noytbyki/",
+        "domain": "www.xcom-shop.ru",
+        "title": "Ноутбуки: купить в Москве недорого, цены...",
+        "passage": "Ноутбуки в интернет-магазине «XCOM-SHOP» в Москве. Актуальные цены и характеристики ноутбуков на сайте. Начисляем баллы за покупки .",
+        "breadcrumbs": "xcom-shop.ru›Компьютеры и ноутбуки›Ноутбуки",
+        "rating": {
+          "value": 4.6,
+          "max": 5,
+          "reviews": 1400,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ Boxberry и др."
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Со склада"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://video-shoper.ru/catalog/noutbuki.html",
+        "domain": "video-shoper.ru",
+        "title": "Ноутбуки купить в интернет-магазине в Москве по...",
+        "passage": "Купить Ноутбуки по цене от 63 990 руб. в интернет-магазине Video-Shoper. Быстрая доставка по Москве и самовывоз.",
+        "breadcrumbs": "video-shoper.ru›Каталог›Ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 4800,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.onlinetrade.ru/catalogue/noutbuki-c9/",
+        "domain": "www.onlinetrade.ru",
+        "title": "Ноутбуки — купить по низкой цене в интернет-магазине...",
+        "passage": "В каталоге Ноутбуки представлены цены, отзывы, описания и фотографии товаров. Можно купить за наличные или по безналу на Юр. лицо.",
+        "breadcrumbs": "onlinetrade.ru›Компьютеры и периферия›Компьютеры и ноутбуки",
+        "rating": {
+          "value": 4.8,
+          "max": 5,
+          "reviews": 31600,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "ПВЗ"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.komus.ru/katalog/tekhnika/kompyutery-i-periferiya/noutbuki/c/3300/",
+        "domain": "www.komus.ru",
+        "title": "Ноутбуки - купить по выгодной цене в интернет-магазине...",
+        "passage": "Ноутбуки - выгодная цена в Комус. Доставка точно в срок. ЭДО и закрывающие документы.",
+        "breadcrumbs": "komus.ru›Компьютеры и периферия›Ноутбуки",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 12200,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "ПВЗ СДЭК и др."
+          },
+          {
+            "value": "Курьер"
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://noutbukovaya.ru/",
+        "domain": "noutbukovaya.ru",
+        "title": "Ноутбуковая — купить ноутбуки для игр, работы и учебы",
+        "passage": "Магазин ноутбуков в Москве. Купить ноутбук с доставкой по РФ и гарантией 1 год..",
+        "breadcrumbs": "noutbukovaya.ru",
+        "rating": {
+          "value": 5,
+          "max": 5,
+          "reviews": 192,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.technopark.ru/noutbuki/",
+        "domain": "www.technopark.ru",
+        "title": "Ноутбуки купить в Москве - выгодные цены...",
+        "passage": "Купить ноутбук по выгодной цене в Москве: оригинальные товары с расширенной гарантией, доступна доставка по РФ и самовывоз из магазинов.",
+        "breadcrumbs": "technopark.ru›noutbuki/",
+        "rating": {
+          "value": 4.5,
+          "max": 5,
+          "reviews": 5600,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Экспресс"
+          },
+          {
+            "value": "Самовывоз"
+          },
+          {
+            "label": "Оплата частями",
+            "value": "Сплит"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.compday.ru/noutbuki-i-akssesuary/noutbuki/",
+        "domain": "www.compday.ru",
+        "title": "Ноутбуки - купить в Москве недорого: выгодные цены...",
+        "passage": "Большой выбор моделей в нашем интернет-магазине, возможность купить в кредит. Доставляем по Москве и РФ 8 800 500-29-58.",
+        "breadcrumbs": "compday.ru›noutbuki-i-akssesuary/noutbuki/",
+        "rating": {
+          "value": 4.7,
+          "max": 5,
+          "reviews": 1600,
+          "of": "shop"
+        },
+        "facts": [
+          {
+            "value": "Курьер СДЭК и др."
+          },
+          {
+            "value": "Самовывоз"
+          }
+        ],
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "organic",
+        "url": "https://www.dikotech.ru/collection/noutbuki",
+        "domain": "www.dikotech.ru",
+        "title": "Купить ноутбуки в Москве недорого в интернет магазине...",
+        "passage": "Купить Ноутбуки по выгодной цене в интернет-магазине DIKO TECH Гарантия, характеристики, отзывы Бесплатный самовывоз Быстрая доставка...",
+        "breadcrumbs": "dikotech.ru›Ноутбуки",
+        "rating": {
+          "value": 4.1,
+          "max": 5,
+          "reviews": 123,
+          "of": "shop"
+        },
+        "verified": [
+          "goods"
+        ]
+      },
+      {
+        "type": "ad",
+        "slot": 4,
+        "label": "Промо"
+      }
+    ],
+    "pages": 2,
+    "exhausted": false,
+    "breakDomainHit": false,
+    "found": 10000000,
+    "found_human": "нашлось 10 млн результатов",
+    "reqid": "23125a110949485ebedf04a60eb85e57",
+    "query": "купить ноутбук",
+    "rawQuery": "купить ноутбук",
+    "lr": 213,
+    "url": "https://ya.ru/search/?l10n=ru&lr=213&text=%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C+%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA",
+    "ads": [
+      {
+        "slot": 1,
+        "page": 0,
+        "format": "text",
+        "domain": "torg-pc.ru",
+        "url": "https://torg-pc.ru/catalog/notebook/",
+        "title": "Ноутбуки и планшеты - Большой выбор",
+        "description": "Купить ноутбук онлайн. Онлайн продажа ноутбуков – одна из наших специализаций.",
+        "displayUrl": "torg-pc.ru›Ноутбуки-до-50-000р…",
+        "label": "ArrowTop",
+        "sitelinks": [
+          {
+            "title": "Каталог Ноутбуков"
+          },
+          {
+            "title": "Гарантия 1 Год"
+          },
+          {
+            "title": "Подарки при Покупке"
+          },
+          {
+            "title": "Мощные Ноутбуки"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "page": 0,
+        "format": "text",
+        "domain": "kns.ru",
+        "title": "Ноутбуки - купить ноутбук в Москве, цены...",
+        "description": "Если вы хотите купить ноутбук, подумайте о сценариях использования: работа в офисе, обучение, монтаж видео, игры или мобильная работа...",
+        "displayUrl": "kns.ru›KNS — компьютеры, ноутбуки, комплектующие по всей России…",
+        "label": "ArrowTop",
+        "sitelinks": [
+          {
+            "title": "Ноутбуки от профессионалов"
+          },
+          {
+            "title": "Компьютеры всех производителей"
+          },
+          {
+            "title": "Видеокарты, CPU, MB, SSD, HDD"
+          },
+          {
+            "title": "Видеонаблюдение в дом и офис"
+          }
+        ]
+      },
+      {
+        "slot": 3,
+        "page": 0,
+        "format": "text",
+        "domain": "store77.net",
+        "url": "https://store77.net/apple_macbook_pro_m5/?referrer=reattribution%3D1",
+        "title": "MacBook Pro M5 по очень низкой цене! С гарантией!",
+        "description": "Сервисный центр, гарантия 1 год и низкие цены — техника Apple в STORE77! · Быстрая доставка. Гарантия от магазина. Сервисный центр. Самовывоз",
+        "displayUrl": "store77.net›НЕДОРОГАЯ-ТЕХНИКА…",
+        "label": "Промо",
+        "sitelinks": [
+          {
+            "title": "Смартфоны в STORE77"
+          },
+          {
+            "title": "Планшеты в STORE77"
+          },
+          {
+            "title": "Ноутбуки в STORE77"
+          },
+          {
+            "title": "Аксессуары в STORE77"
+          }
+        ]
+      },
+      {
+        "slot": 4,
+        "page": 1,
+        "format": "text",
+        "domain": "store77.net",
+        "url": "https://store77.net/macbook_pro_m5_14/noutbuk_apple_macbook_pro_14_m5_24_gb_1tb_ssd_space_black_mde34/?referrer=reattribution%3D1",
+        "title": "Ноутбук Apple MacBook Pro 14\" (M5, 24 ГБ, 1 ТБ SSD)...",
+        "description": "Новая оригинальная техника по низкой цене в STORE77! Официальная гарантия! · Быстрая доставка. Сервисный центр. Самовывоз. Гарантия производителя",
+        "displayUrl": "store77.net›Ноутбук-Apple-Macboo...",
+        "label": "Промо",
+        "sitelinks": [
+          {
+            "title": "Смартфоны в STORE77"
+          },
+          {
+            "title": "Планшеты в STORE77"
+          },
+          {
+            "title": "Ноутбуки в STORE77"
+          },
+          {
+            "title": "Аксессуары в STORE77"
+          }
+        ]
+      }
+    ],
+    "time": 1275
+  }
+}
