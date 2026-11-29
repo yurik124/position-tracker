@@ -4,11 +4,14 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+HealthStatus = Literal["ok", "error"]
+
 
 class HealthResponse(BaseModel):
     """Ответ проверки состояния сервера."""
 
-    status: Literal["ok"] = Field(description="Сервер работает")
+    status: HealthStatus = Field(description="Общее состояние")
+    database: HealthStatus = Field(description="Доступность БД")
 
 
 class VersionResponse(BaseModel):

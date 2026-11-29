@@ -1,10 +1,9 @@
-"""Точка входа: создание приложения FastAPI и запуск сервера."""
+"""Создание приложения FastAPI."""
 
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
@@ -12,22 +11,27 @@ from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.constants import API_V1_PREFIX, APP_NAME
 from app.core.exceptions import AppError
-from app.core.logging import setup_logging
 from app.core.version import __version__
+from app.db.session import create_engine, create_session_factory
 
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Действия при запуске и остановке приложения."""
+    """Запуск: подключение к БД. Остановка: закрытие подключений."""
     settings: Settings = app.state.settings
-    settings.data_dir.mkdir(parents=True, exist_ok=True)
+    engine = create_engine(settings)
+    app.state.session_factory = create_session_factory(engine)
     logger.info(
         "Запуск «%s» %s на http://%s:%s", APP_NAME, __version__, settings.host, settings.port
     )
-    yield
-    logger.info("Остановка приложения")
+    logger.info("БД: %s", settings.database_path)
+    try:
+        yield
+    finally:
+        await engine.dispose()
+        logger.info("Остановка приложения")
 
 
 async def _app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
@@ -39,6 +43,9 @@ async def _app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Создаёт приложение FastAPI.
+
+    Миграции здесь не применяются — это делает команда запуска (``app.cli``)
+    до старта сервера.
 
     Args:
         settings: Настройки; если не переданы — читаются из окружения и ``.env``.
@@ -58,24 +65,3 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(AppError, _app_error_handler)
     app.include_router(api_router, prefix=API_V1_PREFIX)
     return app
-
-
-def run() -> None:
-    """Запускает сервер (команда ``uv run position-tracker``).
-
-    Цикл событий — стандартный asyncio (на Windows это Proactor), без uvloop.
-    Автоперезагрузку не включаем: на Windows она переключает цикл на Selector.
-    """
-    settings = get_settings()
-    setup_logging(settings)
-    uvicorn.run(
-        create_app(settings),
-        host=settings.host,
-        port=settings.port,
-        loop="asyncio",
-        log_config=None,
-    )
-
-
-if __name__ == "__main__":
-    run()

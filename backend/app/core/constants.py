@@ -23,6 +23,18 @@ ENV_FILE_NAME: Final = ".env"
 DEFAULT_DATA_DIR_NAME: Final = "data"
 DEFAULT_LOGS_DIR_NAME: Final = "logs"
 
+# База данных SQLite (лежит в папке данных).
+DB_FILE_NAME: Final = "positions.db"
+SQLITE_BUSY_TIMEOUT_MS: Final = 5000
+
+# Миграции: файл настроек Alembic в корне репозитория.
+ALEMBIC_INI_NAME: Final = "alembic.ini"
+
+# Локальные бэкапы БД перед миграцией (в папке данных).
+BACKUPS_DIR_NAME: Final = "backups"
+PRE_MIGRATION_BACKUP_PREFIX: Final = "pre-migration-"
+PRE_MIGRATION_BACKUPS_KEEP: Final = 10
+
 # Логи: файл, ротация по размеру.
 LOG_FILE_NAME: Final = "app.log"
 LOG_MAX_BYTES: Final = 5 * 1024 * 1024

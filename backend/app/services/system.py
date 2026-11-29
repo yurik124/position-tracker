@@ -1,19 +1,33 @@
 """Служебный сервис: состояние сервера и версия приложения."""
 
+import logging
+
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.core.constants import APP_NAME
 from app.core.version import __version__
+from app.repositories import system as system_repository
 from app.schemas.system import HealthResponse, VersionResponse
 
+logger = logging.getLogger(__name__)
 
-def get_health() -> HealthResponse:
-    """Возвращает состояние сервера.
 
-    На этапе 3 сюда добавится проверка подключения к БД.
+async def get_health(session: AsyncSession) -> HealthResponse:
+    """Проверяет состояние сервера и доступность БД.
+
+    Args:
+        session: Сессия БД.
 
     Returns:
-        Ответ ``{"status": "ok"}``.
+        ``status`` и ``database``: ``ok`` или ``error``.
     """
-    return HealthResponse(status="ok")
+    try:
+        await system_repository.ping(session)
+    except SQLAlchemyError:
+        logger.exception("БД недоступна")
+        return HealthResponse(status="error", database="error")
+    return HealthResponse(status="ok", database="ok")
 
 
 def get_version() -> VersionResponse:

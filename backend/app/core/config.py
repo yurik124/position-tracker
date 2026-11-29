@@ -14,6 +14,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.core.constants import (
     ALLOWED_HOSTS,
+    BACKUPS_DIR_NAME,
+    DB_FILE_NAME,
     DEFAULT_DATA_DIR_NAME,
     DEFAULT_HOST,
     DEFAULT_LOGS_DIR_NAME,
@@ -66,6 +68,21 @@ class Settings(BaseSettings):
     def _resolve_relative(cls, value: Path) -> Path:
         """Относительные пути считаются от корня репозитория."""
         return value if value.is_absolute() else (ROOT_DIR / value).resolve()
+
+    @property
+    def database_path(self) -> Path:
+        """Путь к файлу БД SQLite."""
+        return self.data_dir / DB_FILE_NAME
+
+    @property
+    def database_url(self) -> str:
+        """Адрес БД для SQLAlchemy (асинхронный драйвер aiosqlite)."""
+        return f"sqlite+aiosqlite:///{self.database_path.as_posix()}"
+
+    @property
+    def backups_dir(self) -> Path:
+        """Папка локальных бэкапов БД."""
+        return self.data_dir / BACKUPS_DIR_NAME
 
 
 @lru_cache
