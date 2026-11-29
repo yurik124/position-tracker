@@ -1,0 +1,59 @@
+# Автоматический релиз: после зелёного CI на main создаёт тег vX.Y.Z и релиз на GitHub,
+# если версии из backend/app/core/version.py ещё нет среди релизов.
+# Текст релиза — RELEASE_NOTES.md. Номер версии меняется только в коммите конца этапа
+# вместе с RELEASE_NOTES.md (инструкция, раздел 4.5).
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Тег и релиз
+    # Только успешный CI после push в main (не pull request).
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Версия из core/version.py
+        id: version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' backend/app/core/version.py)
+          if [ -z "$version" ]; then
+            echo "::error::Не удалось прочитать версию из backend/app/core/version.py"
+            exit 1
+          fi
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "Версия: $version"
+
+      - name: Релиз уже есть?
+        id: check
+        run: |
+          if gh release view "${{ steps.version.outputs.tag }}" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Релиз ${{ steps.version.outputs.tag }} уже есть — ничего не делаю."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Создать тег и релиз
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          gh release create "${{ steps.version.outputs.tag }}" \
+            -R "${{ github.repository }}" \
+            --target "$SHA" \
+            --title "${{ steps.version.outputs.tag }}" \
+            --notes-file RELEASE_NOTES.md
