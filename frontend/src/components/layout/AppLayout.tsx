@@ -4,6 +4,7 @@ import { Outlet, useLocation } from "react-router";
 import { ProjectSwitcher } from "@/components/project/ProjectSwitcher";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { CheckProgress } from "@/features/checks/CheckProgress";
+import { HelpButton } from "@/features/help/HelpButton";
 import { NAV_ITEMS } from "@/lib/navigation";
 
 import { Sidebar } from "./Sidebar";
@@ -27,6 +28,7 @@ export function AppLayout() {
           <h1 className="text-lg font-semibold">{title}</h1>
           <div className="flex items-center gap-2">
             <ProjectSwitcher />
+            <HelpButton title={title} />
             <ThemeToggle />
           </div>
         </header>

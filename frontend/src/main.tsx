@@ -8,6 +8,7 @@ import { App } from "@/App";
 import { ProjectProvider } from "@/components/project/ProjectProvider";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./index.css";
 
@@ -26,11 +27,13 @@ createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <ProjectProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </ProjectProvider>
+        <TooltipProvider>
+          <ProjectProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </ProjectProvider>
+        </TooltipProvider>
         <Toaster />
       </ThemeProvider>
     </QueryClientProvider>

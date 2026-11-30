@@ -7,6 +7,7 @@ import { vi } from "vitest";
 
 import { ProjectProvider } from "@/components/project/ProjectProvider";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 /** Отрисовывает компонент с QueryClient, темой и роутером на адресе `path`. */
 export function renderWithProviders(ui: ReactElement, path = "/"): RenderResult {
@@ -14,9 +15,11 @@ export function renderWithProviders(ui: ReactElement, path = "/"): RenderResult 
   return render(
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <ProjectProvider>
-          <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
-        </ProjectProvider>
+        <TooltipProvider>
+          <ProjectProvider>
+            <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
+          </ProjectProvider>
+        </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>,
   );

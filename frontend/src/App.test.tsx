@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { App } from "@/App";
@@ -43,6 +43,25 @@ describe("App", () => {
     renderWithProviders(<App />, "/pages");
 
     expect(screen.getByText("Раздел «Страницы» в разработке")).toBeDefined();
+  });
+
+  it("открывает справку по текущей странице", async () => {
+    mockApi(API_OK);
+    renderWithProviders(<App />, "/queries");
+
+    fireEvent.click(screen.getByRole("button", { name: "Справка по странице" }));
+
+    expect(await screen.findByText("Справка: Запросы")).toBeDefined();
+    expect(screen.getByText("Позиции в таблице")).toBeDefined();
+  });
+
+  it("справка раздела в разработке говорит, когда он появится", async () => {
+    mockApi(API_OK);
+    renderWithProviders(<App />, "/budget");
+
+    fireEvent.click(screen.getByRole("button", { name: "Справка по странице" }));
+
+    expect(await screen.findByText("Раздел в разработке — появится на этапе 5.")).toBeDefined();
   });
 
   it("показывает страницу «не найдено» для неизвестного адреса", () => {

@@ -98,3 +98,28 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/* Кликабельные элементы — курсор «рука», недоступные — «запрещено» (правило инструкции, раздел 13). */
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  [role="checkbox"],
+  [role="switch"],
+  [role="radio"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="option"],
+  [role="combobox"],
+  a[href],
+  label:has(button:not(:disabled)),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+}

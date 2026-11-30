@@ -11,6 +11,7 @@ import {
 import { Pencil } from "lucide-react";
 import { useMemo } from "react";
 
+import { ProfileBadge } from "@/components/SearchIcons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -95,9 +96,12 @@ export function QueriesTable({
       ...profiles.map<ColumnDef<QueryOut>>((profile) => ({
         id: profileColumnId(profile.id),
         header: () => (
-          <span className="block max-w-36 truncate whitespace-nowrap" title={profile.name}>
-            {profile.name}
-          </span>
+          <ProfileBadge
+            engine={profile.engine}
+            device={profile.device}
+            regionName={profile.region_name}
+            name={profile.name}
+          />
         ),
         cell: ({ row }) =>
           row.original.profile_ids.includes(profile.id) ? (

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { describeError } from "@/api/client";
 import { useDeleteProfile, useProfiles, useUpdateProfile } from "@/api/projects";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { DeviceIcon, EngineIcon } from "@/components/SearchIcons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -19,7 +20,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { DEVICE_TITLES, ENGINE_TITLES } from "@/lib/labels";
 import { useCurrentProject } from "@/lib/project-context";
 import type { ProfileIn, ProfileOut } from "@/types/api";
 
@@ -112,7 +112,7 @@ export function ProfilesTab() {
               <TableRow>
                 <TableHead>Название</TableHead>
                 <TableHead>ПС</TableHead>
-                <TableHead>Устройство</TableHead>
+                <TableHead>Устр.</TableHead>
                 <TableHead>Регион</TableHead>
                 <TableHead>Глубина, стр.</TableHead>
                 <TableHead>Экономный</TableHead>
@@ -125,8 +125,12 @@ export function ProfilesTab() {
               {items.map((profile) => (
                 <TableRow key={profile.id}>
                   <TableCell className="font-medium">{profile.name}</TableCell>
-                  <TableCell>{ENGINE_TITLES[profile.engine]}</TableCell>
-                  <TableCell>{DEVICE_TITLES[profile.device]}</TableCell>
+                  <TableCell>
+                    <EngineIcon engine={profile.engine} />
+                  </TableCell>
+                  <TableCell>
+                    <DeviceIcon device={profile.device} />
+                  </TableCell>
                   <TableCell>
                     {profile.region_name}{" "}
                     <span className="text-muted-foreground">({profile.region_id})</span>
