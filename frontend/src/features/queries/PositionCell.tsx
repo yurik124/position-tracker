@@ -46,7 +46,12 @@ export function PositionCell({ position }: { position: LatestPositionOut | undef
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap" title={tooltip(position)}>
       {found ? (
-        <span className="font-medium tabular-nums">{position.organic_position}</span>
+        <span className="tabular-nums">
+          <span className="font-medium">{position.organic_position}</span>
+          {position.actual_position !== null && position.actual_position !== undefined && (
+            <span className="ml-1 text-xs text-muted-foreground">({position.actual_position})</span>
+          )}
+        </span>
       ) : (
         <span className="text-muted-foreground">&gt;{position.depth_pages * RESULTS_PER_PAGE}</span>
       )}

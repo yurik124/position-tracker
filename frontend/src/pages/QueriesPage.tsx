@@ -293,40 +293,48 @@ function ProjectQueries({ projectId }: { projectId: number }) {
 
       <LastRunNotice projectId={projectId} />
 
-      {selectedIds.length > 0 && (
-        <div className="flex items-center gap-3 rounded-md border bg-muted/50 px-3 py-2 text-sm">
-          <span>Выбрано: {selectedIds.length}</span>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm">
-                Действия
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              {BULK_ACTIONS.map((action) => (
-                <DropdownMenuItem
-                  key={action}
-                  className={action === "delete" ? "text-destructive" : undefined}
-                  onSelect={() => {
-                    setBulkAction(action);
-                  }}
-                >
-                  {BULK_TITLES[action]}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setRowSelection({});
-            }}
-          >
-            Снять выбор
-          </Button>
-        </div>
-      )}
+      {/* Полоса выбора всегда занимает место — таблица не прыгает при отметке строк. */}
+      <div className="flex h-10 items-center gap-3 rounded-md border bg-muted/50 px-3 text-sm">
+        {selectedIds.length > 0 ? (
+          <>
+            <span>Выбрано: {selectedIds.length}</span>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-7">
+                  Действия
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {BULK_ACTIONS.map((action) => (
+                  <DropdownMenuItem
+                    key={action}
+                    className={action === "delete" ? "text-destructive" : undefined}
+                    onSelect={() => {
+                      setBulkAction(action);
+                    }}
+                  >
+                    {BULK_TITLES[action]}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7"
+              onClick={() => {
+                setRowSelection({});
+              }}
+            >
+              Снять выбор
+            </Button>
+          </>
+        ) : (
+          <span className="text-muted-foreground">
+            Отметьте запросы, чтобы изменить их группой или проверить только их.
+          </span>
+        )}
+      </div>
 
       <Card className="py-2">
         <CardContent className="px-2">
@@ -365,7 +373,11 @@ function ProjectQueries({ projectId }: { projectId: number }) {
       </Card>
 
       {total > 0 && (
-        <div className="flex items-center justify-end gap-2 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-end gap-2 text-sm text-muted-foreground">
+          <span className="mr-auto text-xs">
+            Позиция — среди органики, в скобках — фактическая (с рекламой, ИИ-ответом и
+            колдунщиками); ▲▼ — изменение к прошлой проверке; наведите на позицию — подробности.
+          </span>
           <span>
             {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} из {total}
           </span>

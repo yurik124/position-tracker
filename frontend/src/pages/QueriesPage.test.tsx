@@ -98,6 +98,7 @@ describe("Запросы", () => {
       expect(within(row).getByText("3")).toBeDefined();
     });
     expect(within(row).getByText("▲2")).toBeDefined();
+    expect(within(row).getByText("(5)")).toBeDefined(); // фактическая позиция
     expect(screen.getByRole("columnheader", { name: "Яндекс · ПК · Москва" })).toBeDefined();
     // Второй запрос ещё не проверялся.
     const second = screen.getByText("ноутбук игровой").closest("tr") as HTMLElement;

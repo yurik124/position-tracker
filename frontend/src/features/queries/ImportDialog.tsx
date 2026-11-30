@@ -1,6 +1,6 @@
 // Импорт запросов из CSV или XLSX: файл → предпросмотр и выбор колонок → отчёт.
 import { FileUp } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { describeError } from "@/api/client";
@@ -15,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -32,6 +31,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import type { ImportField, ImportPreview, ImportResult, ProfileOut } from "@/types/api";
 
 import { ProfilesField } from "./fields";
@@ -122,32 +122,77 @@ function ImportFlow({
       />
     );
   }
+  const send = (file: File) => {
+    upload.mutate(file, {
+      onSuccess: setPreview,
+      onError: (error) => {
+        toast.error(describeError(error));
+      },
+    });
+  };
+
+  return <FileDropZone pending={upload.isPending} onFile={send} />;
+}
+
+/** Область для файла: перетащить мышью или выбрать кнопкой. */
+function FileDropZone({ pending, onFile }: { pending: boolean; onFile: (file: File) => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = useState(false);
+
   return (
-    <div className="grid gap-3">
-      <Label htmlFor="import-file">Файл</Label>
-      <Input
-        id="import-file"
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-12 text-center transition-colors",
+        dragging ? "border-primary bg-primary/5" : "border-muted-foreground/30",
+      )}
+      onDragOver={(event) => {
+        event.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => {
+        setDragging(false);
+      }}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDragging(false);
+        const file = event.dataTransfer.files[0];
+        if (file && !pending) {
+          onFile(file);
+        }
+      }}
+    >
+      <FileUp className="size-10 text-muted-foreground" />
+      {pending ? (
+        <p className="text-sm text-muted-foreground">Читаю файл…</p>
+      ) : (
+        <>
+          <p className="text-sm">Перетащите файл сюда</p>
+          <p className="text-xs text-muted-foreground">CSV, TSV, TXT или XLSX, до 10 МБ</p>
+          <Button
+            type="button"
+            onClick={() => {
+              inputRef.current?.click();
+            }}
+          >
+            Выбрать файл
+          </Button>
+        </>
+      )}
+      <input
+        ref={inputRef}
         type="file"
         accept={ACCEPT}
-        disabled={upload.isPending}
+        aria-label="Файл"
+        className="sr-only"
+        tabIndex={-1}
         onChange={(event) => {
           const file = event.target.files?.[0];
+          event.target.value = "";
           if (file) {
-            upload.mutate(file, {
-              onSuccess: setPreview,
-              onError: (error) => {
-                toast.error(describeError(error));
-              },
-            });
+            onFile(file);
           }
         }}
       />
-      {upload.isPending && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <FileUp className="size-4" />
-          Читаю файл…
-        </p>
-      )}
     </div>
   );
 }
