@@ -42,7 +42,7 @@ from app.models import (
 )
 from app.models.check import ERROR_MAX_LENGTH
 from app.repositories import checks as checks_repository
-from app.services.checks.cost import actual_serp_cost
+from app.services.checks.cost import actual_serp_cost, format_rub
 from app.services.checks.snapshot import SNAPSHOT_FORMAT_VERSION, dump_snapshot
 from app.services.serp.positions import SiteMatcher, SitePositions, find_site
 
@@ -346,11 +346,11 @@ class CheckRunner:
             run.finished_at = utc_now()
             await session.commit()
             logger.info(
-                "Проверка %s: %s, выполнено %s из %s, ошибок %s, стоимость %s ₽",
+                "Проверка %s: %s, выполнено %s из %s, ошибок %s, стоимость %s",
                 run_id,
                 status.value,
                 run.tasks_done,
                 run.tasks_total,
                 run.tasks_failed,
-                run.actual_cost,
+                format_rub(run.actual_cost),
             )
