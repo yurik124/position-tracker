@@ -8,7 +8,7 @@ import {
   type RowSelectionState,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { Pencil } from "lucide-react";
+import { Pencil, Zap } from "lucide-react";
 import { useMemo } from "react";
 
 import { ProfileBadge } from "@/components/SearchIcons";
@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { WithTooltip } from "@/components/ui/tooltip";
 import type { ProfileOut, QueryOut } from "@/types/api";
 
 import { PositionCell } from "./PositionCell";
@@ -36,6 +37,8 @@ interface QueriesTableProps {
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
   columnVisibility: VisibilityState;
   onEdit: (query: QueryOut) => void;
+  /** Быстрая проверка запроса (с параметрами его первого профиля). */
+  onQuickCheck: (query: QueryOut) => void;
 }
 
 export function QueriesTable({
@@ -46,6 +49,7 @@ export function QueriesTable({
   onRowSelectionChange,
   columnVisibility,
   onEdit,
+  onQuickCheck,
 }: QueriesTableProps) {
   const columns = useMemo<ColumnDef<QueryOut>[]>(
     () => [
@@ -116,21 +120,38 @@ export function QueriesTable({
         id: "actions",
         header: "",
         cell: ({ row }) => (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-7"
-            aria-label={`Изменить «${row.original.text}»`}
-            onClick={() => {
-              onEdit(row.original);
-            }}
-          >
-            <Pencil />
-          </Button>
+          <span className="inline-flex whitespace-nowrap">
+            <WithTooltip content="Быстрая проверка">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-7"
+                aria-label={`Быстрая проверка «${row.original.text}»`}
+                onClick={() => {
+                  onQuickCheck(row.original);
+                }}
+              >
+                <Zap />
+              </Button>
+            </WithTooltip>
+            <WithTooltip content="Изменить запрос">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-7"
+                aria-label={`Изменить «${row.original.text}»`}
+                onClick={() => {
+                  onEdit(row.original);
+                }}
+              >
+                <Pencil />
+              </Button>
+            </WithTooltip>
+          </span>
         ),
       },
     ],
-    [profiles, positions, onEdit],
+    [profiles, positions, onEdit, onQuickCheck],
   );
 
   const table = useReactTable({

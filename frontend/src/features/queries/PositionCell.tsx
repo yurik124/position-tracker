@@ -1,20 +1,15 @@
 // Позиция запроса в профиле: число, изменение к прошлой проверке, значки ИИ-ответа и рекламы.
 import { Bot } from "lucide-react";
 
+import { formatDateTime } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import type { LatestPositionOut } from "@/types/api";
 
 /** Результатов на странице выдачи — для подсказки «не найден в топ-N». */
 const RESULTS_PER_PAGE = 10;
 
-const dateFormatter = new Intl.DateTimeFormat("ru-RU", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "Europe/Moscow",
-});
-
 function tooltip(position: LatestPositionOut): string {
-  const lines = [`Проверено: ${dateFormatter.format(new Date(position.checked_at))}`];
+  const lines = [`Проверено: ${formatDateTime(position.checked_at)}`];
   if (position.url) {
     lines.push(`Страница: ${position.url}`);
   }

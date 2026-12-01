@@ -70,3 +70,12 @@ export type CheckEstimateOut = Schemas["CheckEstimateOut"];
 export type CostRangeOut = Schemas["CostRangeOut"];
 export type CheckRunOut = Schemas["CheckRunOut"];
 export type CheckRunStatus = Schemas["CheckRunStatus"];
+
+// --- Быстрая проверка ---
+export type QuickCheckIn = Schemas["QuickCheckIn"];
+export type QuickEstimateOut = Schemas["QuickEstimateOut"];
+export type QuickCheckOut = Schemas["QuickCheckOut"];
+export type QuickCheckSummary = Schemas["QuickCheckSummary"];
+export type SerpCardOut = Schemas["SerpCardOut"];
+export type AiAnswerOut = Schemas["AiAnswerOut"];
+export type AdOut = Schemas["AdOut"];

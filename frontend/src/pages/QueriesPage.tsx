@@ -37,6 +37,7 @@ import { ImportDialog } from "@/features/queries/ImportDialog";
 import { QueriesTable } from "@/features/queries/QueriesTable";
 import { buildPositionMap, profileColumnId } from "@/features/queries/query-utils";
 import { useCurrentProject } from "@/lib/project-context";
+import { useOpenQuickCheck } from "@/lib/quick-check-context";
 import type { BulkAction, QueryOut, QuerySort } from "@/types/api";
 
 /** Запросов на странице таблицы. */
@@ -135,7 +136,6 @@ function ProjectQueries({ projectId }: { projectId: number }) {
   };
   const list = useQueryList(projectId, filters);
   const positionMap = useMemo(() => buildPositionMap(positions.data ?? []), [positions.data]);
-  const profileList = profiles.data ?? [];
   const selectedIds = Object.keys(rowSelection)
     .filter((id) => rowSelection[id])
     .map(Number);
@@ -154,6 +154,25 @@ function ProjectQueries({ projectId }: { projectId: number }) {
   const onEdit = useCallback((query: QueryOut) => {
     setEditing(query);
   }, []);
+  const openQuickCheck = useOpenQuickCheck();
+  const profileList = useMemo(() => profiles.data ?? [], [profiles.data]);
+  const onQuickCheck = useCallback(
+    (query: QueryOut) => {
+      // Параметры — первого профиля запроса (или без профиля — по умолчанию окна).
+      const profile = profileList.find((item) => query.profile_ids.includes(item.id));
+      openQuickCheck({
+        text: query.text,
+        ...(profile && {
+          engine: profile.engine,
+          device: profile.device,
+          regionId: profile.region_id,
+          regionName: profile.region_name,
+          depthPages: profile.depth_pages,
+        }),
+      });
+    },
+    [openQuickCheck, profileList],
+  );
 
   const total = list.data?.total ?? 0;
   const items = list.data?.items ?? [];
@@ -367,6 +386,7 @@ function ProjectQueries({ projectId }: { projectId: number }) {
               onRowSelectionChange={setRowSelection}
               columnVisibility={columnVisibility}
               onEdit={onEdit}
+              onQuickCheck={onQuickCheck}
             />
           )}
         </CardContent>

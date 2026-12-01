@@ -281,6 +281,100 @@ describe("Запросы", () => {
     expect(screen.getByRole("button", { name: "Запустить" }).hasAttribute("disabled")).toBe(true);
   });
 
+  it("быстрая проверка из строки таблицы: стоимость, результат, выдача", async () => {
+    const result = {
+      id: 3,
+      checked_at: "2026-12-01T10:00:00Z",
+      text: "купить ноутбук",
+      engine: "yandex",
+      device: "desktop",
+      region_name: "Москва",
+      depth_pages: 3,
+      cost: "0.022",
+      organic_position: 2,
+      actual_position: 5,
+      url: "https://example.ru/notebooks/",
+      region_id: 213,
+      ai: true,
+      ads: true,
+      pages_paid: 1,
+      exhausted: false,
+      has_ai_answer: true,
+      cited_in_ai: true,
+      site_in_ads: false,
+      tracked: false,
+      cards: [
+        {
+          actual_position: 1,
+          organic_position: 1,
+          card_type: "organic",
+          url: "https://market.example/",
+          domain: "market.example",
+          title: "Маркет",
+          passage: null,
+          name: null,
+          is_site: false,
+        },
+        {
+          actual_position: 5,
+          organic_position: 2,
+          card_type: "organic",
+          url: "https://example.ru/notebooks/",
+          domain: "example.ru",
+          title: "Ноутбуки в нашем магазине",
+          passage: null,
+          name: null,
+          is_site: true,
+        },
+      ],
+      ai_answer: { markdown: "Ответ", sources: [] },
+      advertisements: [],
+    };
+    const fetchMock = mockApi({
+      ...API,
+      [`POST ${API_PREFIX}/projects/1/quick-checks/estimate`]: {
+        cost: { low: "0.01", high: "0.046" },
+        balance: "61.76",
+        balance_error: null,
+        affordable: true,
+      },
+      [`POST ${API_PREFIX}/projects/1/quick-checks`]: result,
+      [`${API_PREFIX}/quick-checks/3`]: result,
+    });
+    renderWithProviders(<App />, "/queries");
+    await screen.findByText("купить ноутбук");
+
+    fireEvent.click(screen.getByRole("button", { name: "Быстрая проверка «купить ноутбук»" }));
+
+    expect(await screen.findByDisplayValue("купить ноутбук")).toBeDefined();
+    const submit = await screen.findByRole("button", { name: /Проверить — до 0,046/ });
+    fireEvent.click(submit);
+
+    expect(await screen.findByText("Ноутбуки в нашем магазине")).toBeDefined();
+    expect(screen.getByText("ваш сайт")).toBeDefined();
+    expect(screen.getByRole("button", { name: /Добавить в отслеживание/ })).toBeDefined();
+    const run = fetchMock.mock.calls.find(
+      ([url, init]) => url === `${API_PREFIX}/projects/1/quick-checks` && init?.method === "POST",
+    );
+    expect(sentBody(run?.[1])).toMatchObject({
+      text: "купить ноутбук",
+      engine: "yandex",
+      device: "desktop",
+      region_id: 213,
+      depth_pages: 3,
+    });
+  });
+
+  it("Ctrl+K открывает быструю проверку", async () => {
+    mockApi(API);
+    renderWithProviders(<App />, "/queries");
+    await screen.findByText("купить ноутбук");
+
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+
+    expect(await screen.findByLabelText("Запрос")).toBeDefined();
+  });
+
   it("предлагает создать проект, если проектов нет", async () => {
     mockApi({ ...API, [`${API_PREFIX}/projects`]: [] });
     renderWithProviders(<App />, "/queries");
