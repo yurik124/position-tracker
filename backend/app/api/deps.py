@@ -10,10 +10,11 @@ from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.clients.jsonseo.client import JsonSeoClient
+from app.clients.search_engine import SearchEngine, SearchEngineClient
 from app.core.secrets import SecretStore
 from app.db.session import get_session
 from app.services.account import JsonSeoClientFactory
-from app.services.checks.runner import CheckRunner
+from app.services.checks.runner import CheckRunner, SearchClientFactory
 from app.services.query_import import ImportStore
 
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
@@ -43,6 +44,12 @@ def get_check_runner(request: Request) -> CheckRunner:
     return runner
 
 
+def get_search_clients(request: Request) -> SearchClientFactory:
+    """Клиент поисковой системы по её названию (Яндекс, Google)."""
+    engines: dict[SearchEngine, SearchEngineClient] = request.app.state.search_clients
+    return engines.__getitem__
+
+
 def get_session_factory(request: Request) -> async_sessionmaker[AsyncSession]:
     """Фабрика сессий — для долгих ответов (SSE), где сессия нужна на каждый шаг."""
     factory: async_sessionmaker[AsyncSession] = request.app.state.session_factory
@@ -61,3 +68,4 @@ JsonSeoClientFactoryDep = Annotated[JsonSeoClientFactory, Depends(get_jsonseo_cl
 ImportStoreDep = Annotated[ImportStore, Depends(get_import_store)]
 CheckRunnerDep = Annotated[CheckRunner, Depends(get_check_runner)]
 SessionFactoryDep = Annotated[async_sessionmaker[AsyncSession], Depends(get_session_factory)]
+SearchClientsDep = Annotated[SearchClientFactory, Depends(get_search_clients)]

@@ -92,7 +92,7 @@ def estimate_plan(plan: list[PlannedProfile]) -> CostEstimate:
     return estimate_check(item.batch for item in plan)
 
 
-def _range(value: CostRange) -> CostRangeOut:
+def range_out(value: CostRange) -> CostRangeOut:
     """Диапазон → ответ API."""
     return CostRangeOut(low=value.low, high=value.high)
 
@@ -124,7 +124,7 @@ async def estimate(
             depth_pages=item.profile.depth_pages,
             ai=item.ai,
             ads=item.ads,
-            cost=_range(estimate_check([item.batch]).total),
+            cost=range_out(estimate_check([item.batch]).total),
         )
         for item in plan
     ]
@@ -132,10 +132,10 @@ async def estimate(
         tasks=sum(len(item.query_ids) for item in plan),
         queries=len({query_id for item in plan for query_id in item.query_ids}),
         profiles=profiles,
-        positions=_range(cost.positions),
-        ai_answers=_range(cost.ai_answers),
-        ads=_range(cost.ads),
-        total=_range(cost.total),
+        positions=range_out(cost.positions),
+        ai_answers=range_out(cost.ai_answers),
+        ads=range_out(cost.ads),
+        total=range_out(cost.total),
         balance=balance,
         balance_error=balance_error,
         affordable=None if balance is None else cost.affordable(balance),

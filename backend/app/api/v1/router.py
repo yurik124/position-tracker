@@ -10,6 +10,7 @@ from app.api.v1 import (
     profiles,
     projects,
     queries,
+    quick_checks,
     settings,
     system,
 )
@@ -22,5 +23,6 @@ api_router.include_router(profiles.router)
 api_router.include_router(queries.router)
 api_router.include_router(imports.router)
 api_router.include_router(checks.router)
+api_router.include_router(quick_checks.router)
 api_router.include_router(features.router)
 api_router.include_router(settings.router)

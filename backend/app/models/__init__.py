@@ -20,6 +20,7 @@ from app.models.feature_setting import FeatureSetting
 from app.models.priority import Priority
 from app.models.project import Project
 from app.models.query import Query, QueryGroup, QuerySource, Tag, query_profiles, query_tags
+from app.models.quick_check import QuickCheck
 from app.models.region_cache import RegionCache
 
 __all__ = [
@@ -38,6 +39,7 @@ __all__ = [
     "Query",
     "QueryGroup",
     "QuerySource",
+    "QuickCheck",
     "RegionCache",
     "SerpSnapshot",
     "Tag",

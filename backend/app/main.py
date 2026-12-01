@@ -76,6 +76,7 @@ def _setup_runner(app: FastAPI) -> CheckRunner:
     }
     runner = CheckRunner(app.state.session_factory, engines.__getitem__)
     app.state.check_runner = runner
+    app.state.search_clients = engines
     return runner
 
 
